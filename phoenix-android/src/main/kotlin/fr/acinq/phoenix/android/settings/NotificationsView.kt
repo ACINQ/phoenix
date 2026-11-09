@@ -237,19 +237,6 @@ private fun PermamentNotice(
             )
         }
 
-        is Notice.RemoteMessage -> {
-            ImportantNotification(
-                icon = R.drawable.ic_info,
-                message = notice.notice.message,
-                actionText = stringResource(id = R.string.btn_ok),
-                onActionClick = {
-                    scope.launch {
-                        internalPrefs?.saveLastReadWalletNoticeIndex(notice.notice.index)
-                    }
-                },
-            )
-        }
-
         is Notice.TorDisconnected -> {
             ImportantNotification(
                 icon = R.drawable.ic_tor_shield,

@@ -25,7 +25,6 @@ struct HomeView : MVIView {
 	@StateObject var mvi = MVIState({ Biz.business.controllers.home() })
 	
 	@StateObject var noticeMonitor = NoticeMonitor()
-	@StateObject var serverMessageMonitor = ServerMessageMonitor()
 	@StateObject var syncState = DownloadMonitor()
 	
 	let recentPaymentsConfigPublisher = Prefs.current.recentPaymentsConfigPublisher
@@ -417,14 +416,6 @@ struct HomeView : MVIView {
 				.padding([.leading, .trailing, .bottom], 10)
 			}
 			
-			if let serverMessage = serverMessageMonitor.serverMessage {
-				NoticeBox {
-					notice_serverMessage_content(serverMessage)
-				}
-				.frame(maxWidth: deviceInfo.textColumnMaxWidth)
-				.padding([.leading, .trailing, .bottom], 10)
-			}
-			
 			let count_other = notificationCount_other()
 			if count_other > 0 {
 				Group {
@@ -579,34 +570,6 @@ struct HomeView : MVIView {
 		.font(.caption)
 		.accessibilityElement(children: .combine)
 		.accessibilityAddTraits(.isButton)
-		.accessibilitySortPriority(47)
-	}
-	
-	@ViewBuilder
-	func notice_serverMessage_content(_ serverMessage: ServerMessage) -> some View {
-		
-		HStack(alignment: VerticalAlignment.top, spacing: 0) {
-			Image(systemName: "info.circle")
-				.imageScale(.large)
-				.padding(.trailing, 10)
-				.accessibilityHidden(true)
-				.accessibilityLabel("Message")
-			
-			VStack(alignment: HorizontalAlignment.leading, spacing: 5) {
-				
-				Text(serverMessage.message)
-				HStack(alignment: VerticalAlignment.center, spacing: 0) {
-					Spacer()
-					Button {
-						dismissServerMessage(index: serverMessage.index)
-					} label: {
-						Text("OK").bold()
-					}
-				}
-			}
-			
-		} // </HStack>
-		.font(.caption)
 		.accessibilitySortPriority(47)
 	}
 	
@@ -1069,12 +1032,6 @@ struct HomeView : MVIView {
 				showFinalWallet: showFinalWallet
 			)
 		}
-	}
-	
-	func dismissServerMessage(index: Int) {
-		log.trace("dismissServerMessage(index: \(index))")
-		
-		Prefs.current.serverMessageReadIndex = index
 	}
 	
 	func openNotificationsSheet() {
