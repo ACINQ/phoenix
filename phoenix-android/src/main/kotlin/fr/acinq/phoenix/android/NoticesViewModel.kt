@@ -34,7 +34,6 @@ import fr.acinq.lightning.utils.Connection
 import fr.acinq.lightning.utils.currentTimestampMillis
 import fr.acinq.phoenix.android.utils.datastore.DataStoreManager
 import fr.acinq.phoenix.android.utils.datastore.InternalPrefs
-import fr.acinq.phoenix.data.WalletNotice
 import fr.acinq.phoenix.managers.AppConfigurationManager
 import fr.acinq.phoenix.managers.ConnectionsManager
 import fr.acinq.phoenix.managers.PeerManager
@@ -48,7 +47,6 @@ sealed class Notice() {
     abstract val priority: Int
     sealed class ShowInHome(override val priority: Int) : Notice()
 
-    data class RemoteMessage(val notice: WalletNotice) : ShowInHome(1)
     data object CriticalUpdateAvailable : ShowInHome(2)
     data object TorDisconnected : ShowInHome(3)
     data object SwapInCloseToTimeout : ShowInHome(4)
@@ -86,7 +84,6 @@ class NoticesViewModel(
         internalPrefs = DataStoreManager.loadInternalPrefsForWallet(application.applicationContext, walletId)
         viewModelScope.launch { monitorWalletContext() }
         viewModelScope.launch { monitorSwapInCloseToTimeout() }
-        viewModelScope.launch { monitorWalletNotice() }
 
         val powerManager = application.applicationContext.getSystemService(Context.POWER_SERVICE) as PowerManager
         isPowerSaverModeOn = powerManager.isPowerSaveMode
@@ -151,19 +148,6 @@ class NoticesViewModel(
                 addNotice(Notice.TorDisconnected)
             } else {
                 removeNotice<Notice.TorDisconnected>()
-            }
-        }
-    }
-
-    private suspend fun monitorWalletNotice() {
-        combine(application.phoenixGlobal.walletContextManager.walletNotice, internalPrefs.getLastReadWalletNoticeIndex) { notice, lastReadIndex ->
-            notice to lastReadIndex
-        }.collect { (notice, lastReadIndex) ->
-            log.debug("collecting wallet-notice={}", notice)
-            if (notice != null && notice.index > lastReadIndex) {
-                addNotice(Notice.RemoteMessage(notice))
-            } else {
-                removeNotice<Notice.RemoteMessage>()
             }
         }
     }

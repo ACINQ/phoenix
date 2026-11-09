@@ -78,7 +78,6 @@
 		DC1D2B502594CE900036AD38 /* FormattedAmount.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC1D2B4F2594CE900036AD38 /* FormattedAmount.swift */; };
 		DC1E75722B73DD500026F36E /* LogFileParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC1E75712B73DD500026F36E /* LogFileParser.swift */; };
 		DC20BDF22C23403100338AA2 /* PaymentSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC20BDF12C23403100338AA2 /* PaymentSummary.swift */; };
-		DC20D77A2BC5982400C37255 /* ServerMessageMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC20D7792BC5982400C37255 /* ServerMessageMonitor.swift */; };
 		DC2210D72DE4F4590096D8D2 /* ToggleAlignment.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC2210D62DE4F4540096D8D2 /* ToggleAlignment.swift */; };
 		DC2210D92DE4F7E30096D8D2 /* LabelAlignment.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC2210D82DE4F7DD0096D8D2 /* LabelAlignment.swift */; };
 		DC23F80F2B55923F00389A10 /* WalletCreationOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC23F80E2B55923F00389A10 /* WalletCreationOptions.swift */; };
@@ -590,7 +589,6 @@
 		DC1D2B4F2594CE900036AD38 /* FormattedAmount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormattedAmount.swift; sourceTree = "<group>"; };
 		DC1E75712B73DD500026F36E /* LogFileParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogFileParser.swift; sourceTree = "<group>"; };
 		DC20BDF12C23403100338AA2 /* PaymentSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentSummary.swift; sourceTree = "<group>"; };
-		DC20D7792BC5982400C37255 /* ServerMessageMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerMessageMonitor.swift; sourceTree = "<group>"; };
 		DC2210D62DE4F4540096D8D2 /* ToggleAlignment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToggleAlignment.swift; sourceTree = "<group>"; };
 		DC2210D82DE4F7DD0096D8D2 /* LabelAlignment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabelAlignment.swift; sourceTree = "<group>"; };
 		DC23F80E2B55923F00389A10 /* WalletCreationOptions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WalletCreationOptions.swift; sourceTree = "<group>"; };
@@ -1523,7 +1521,6 @@
 			children = (
 				DC355E1C2A4398A8008E8A8E /* NoticeBox.swift */,
 				DC355E242A45FDD3008E8A8E /* NoticeMonitor.swift */,
-				DC20D7792BC5982400C37255 /* ServerMessageMonitor.swift */,
 				DC355E1E2A44A235008E8A8E /* NotificationCell.swift */,
 				DC355E202A44D838008E8A8E /* NotificationsView.swift */,
 				DCFBC5582AE2CFEF00E3A418 /* BizNotificationCell.swift */,
@@ -2433,7 +2430,6 @@
 				DC2B74C32C121571001BA1FD /* Bolt12Sheet.swift in Sources */,
 				DC0D2EA72939273B00284608 /* KotlinExtensions+Payments.swift in Sources */,
 				DC72C33925A663CA008A927A /* QRCode.swift in Sources */,
-				DC20D77A2BC5982400C37255 /* ServerMessageMonitor.swift in Sources */,
 				DC5CA4ED28F83C3B0048A737 /* DrainWalletView.swift in Sources */,
 				DC09FC3F2D5BADB900E6579A /* RestartPopover.swift in Sources */,
 				DC5E288E2C62C3DF0037B3D3 /* NavigationStackDestination.swift in Sources */,

@@ -131,8 +131,6 @@ private fun FirstNoticeView(
 
             is Notice.MempoolFull -> onNavigateToNotificationsList
 
-            is Notice.RemoteMessage -> onNavigateToNotificationsList
-
             is Notice.TorDisconnected -> onShowTorDisconnectedClick
         }
     } else {
@@ -179,10 +177,6 @@ private fun FirstNoticeView(
 
             is Notice.SwapInCloseToTimeout -> {
                 NoticeTextView(text = stringResource(id = R.string.inappnotif_swapin_timeout_message), icon = R.drawable.ic_alert_triangle, isNegative = true)
-            }
-
-            is Notice.RemoteMessage -> {
-                NoticeTextView(text = notice.notice.message, icon = R.drawable.ic_info)
             }
 
             is Notice.TorDisconnected -> {

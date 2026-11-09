@@ -43,13 +43,6 @@ extension WalletContextManager {
 			.compactMap { $0 }
 			.eraseToAnyAsyncSequence()
 	}
-	
-	func walletNoticeSequence() -> AnyAsyncSequence<WalletNotice> {
-		
-		return self.walletNotice // StateFlow<WalletNotice?>
-			.compactMap { $0 }
-			.eraseToAnyAsyncSequence()
-	}
 }
 
 // MARK: -
