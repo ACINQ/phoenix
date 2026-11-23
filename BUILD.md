@@ -44,12 +44,6 @@ If the project builds successfully, you can then run it on a device or an emulat
 
 Open the entire phoenix project in Android Studio, then build the `phoenix-android` application.
 
-If you are only interested in building the iOS application, create a `local.properties` file at the root of the project, and add the following line:
-
-```
-skip.android=true
-```
-
 ## Troubleshooting
 
 ### Lightning-kmp versions
