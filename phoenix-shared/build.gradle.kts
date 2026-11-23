@@ -6,13 +6,9 @@ plugins {
     kotlin("multiplatform")
     id("kotlinx-serialization")
     id("app.cash.sqldelight")
-    if (System.getProperty("includeAndroid")?.toBoolean() == true) {
-        id("com.android.library")
-    }
+    id("com.android.library")
     id("co.touchlab.skie") version libs.versions.skie.get()
 }
-
-val includeAndroid = System.getProperty("includeAndroid")?.toBoolean() ?: false
 
 fun gitCommitHash(): String = providers.exec { commandLine("git", "rev-parse", "--verify", "--short", "HEAD") }
     .standardOutput.asText.get().trim()
@@ -46,11 +42,9 @@ kotlin {
         freeCompilerArgs.add("-Xexpect-actual-classes")
     }
 
-    if (includeAndroid) {
-        androidTarget {
-            compilerOptions {
-                jvmTarget.set(JvmTarget.JVM_1_8)
-            }
+    androidTarget {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_1_8)
         }
     }
 
@@ -104,31 +98,29 @@ kotlin {
         }
 
         // -- android sources
-        if (includeAndroid) {
-            val androidMain by getting {
-                //noinspection UseTomlInstead
-                dependencies {
-                    implementation("fr.acinq.secp256k1:secp256k1-kmp-jni-android:${libs.versions.secp256k1.get()}")
-                    implementation("io.ktor:ktor-client-android:${libs.versions.ktor.get()}")
-                    implementation("app.cash.sqldelight:android-driver:${libs.versions.sqldelight.get()}")
-                }
+        val androidMain by getting {
+            //noinspection UseTomlInstead
+            dependencies {
+                implementation("fr.acinq.secp256k1:secp256k1-kmp-jni-android:${libs.versions.secp256k1.get()}")
+                implementation("io.ktor:ktor-client-android:${libs.versions.ktor.get()}")
+                implementation("app.cash.sqldelight:android-driver:${libs.versions.sqldelight.get()}")
             }
-            val androidUnitTest by getting {
-                dependencies {
-                    implementation(kotlin("test-junit"))
-                    implementation("androidx.test.ext:junit:${libs.versions.androidx.junit.get()}")
-                    implementation("androidx.test.espresso:espresso-core:${libs.versions.espresso.get()}")
-                    implementation("org.robolectric:robolectric:${libs.versions.robolectric.get()}")
-                    val currentOs = org.gradle.internal.os.OperatingSystem.current()
-                    val target = when {
-                        currentOs.isLinux -> "linux"
-                        currentOs.isMacOsX -> "darwin"
-                        currentOs.isWindows -> "mingw"
-                        else -> error("Unsupported OS $currentOs")
-                    }
-                    implementation("fr.acinq.secp256k1:secp256k1-kmp-jni-jvm-$target:${libs.versions.secp256k1.get()}")
-                    implementation("app.cash.sqldelight:sqlite-driver:${libs.versions.sqldelight.get()}")
+        }
+        val androidUnitTest by getting {
+            dependencies {
+                implementation(kotlin("test-junit"))
+                implementation("androidx.test.ext:junit:${libs.versions.androidx.junit.get()}")
+                implementation("androidx.test.espresso:espresso-core:${libs.versions.espresso.get()}")
+                implementation("org.robolectric:robolectric:${libs.versions.robolectric.get()}")
+                val currentOs = org.gradle.internal.os.OperatingSystem.current()
+                val target = when {
+                    currentOs.isLinux -> "linux"
+                    currentOs.isMacOsX -> "darwin"
+                    currentOs.isWindows -> "mingw"
+                    else -> error("Unsupported OS $currentOs")
                 }
+                implementation("fr.acinq.secp256k1:secp256k1-kmp-jni-jvm-$target:${libs.versions.secp256k1.get()}")
+                implementation("app.cash.sqldelight:sqlite-driver:${libs.versions.sqldelight.get()}")
             }
         }
 
@@ -168,16 +160,14 @@ sqldelight {
     }
 }
 
-if (includeAndroid) {
-    extensions.configure<com.android.build.gradle.LibraryExtension>("android") {
-        namespace = "fr.acinq.phoenix.shared"
-        compileSdk = 34
-        defaultConfig {
-            minSdk = 26
-            testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        }
-        sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
+extensions.configure<com.android.build.gradle.LibraryExtension>("android") {
+    namespace = "fr.acinq.phoenix.shared"
+    compileSdk = 34
+    defaultConfig {
+        minSdk = 26
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+    sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
 }
 
 skie {
