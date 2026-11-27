@@ -47,6 +47,7 @@ import fr.acinq.phoenix.android.components.inputs.AmountHeroInput
 import fr.acinq.phoenix.android.components.buttons.BackButtonWithActiveWallet
 import fr.acinq.phoenix.android.components.buttons.Button
 import fr.acinq.phoenix.android.components.dialogs.Dialog
+import fr.acinq.phoenix.android.components.AmountWithFiatRowView
 import fr.acinq.phoenix.android.components.ProgressView
 import fr.acinq.phoenix.android.components.layouts.SplashClickableContent
 import fr.acinq.phoenix.android.components.layouts.SplashLabelRow
@@ -159,6 +160,18 @@ fun LnurlPayView(
                         style = if (comment == null) MaterialTheme.typography.caption else MaterialTheme.typography.body1
                     )
                 }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+        SplashLabelRow(label = stringResource(id = R.string.send_trampoline_fee_label)) {
+            val amt = amount
+            if (amt == null) {
+                Text(stringResource(id = R.string.send_trampoline_fee_no_amount), style = MaterialTheme.typography.caption)
+            } else if (trampolineFees == null) {
+                Text(stringResource(id = R.string.send_trampoline_fee_loading))
+            } else {
+                AmountWithFiatRowView(amount = trampolineFees.calculateFees(amt))
             }
         }
 
