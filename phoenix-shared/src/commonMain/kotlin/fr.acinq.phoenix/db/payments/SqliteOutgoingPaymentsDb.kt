@@ -47,9 +47,9 @@ class SqliteOutgoingPaymentsDb(
                     completed_at = null,
                     succeeded_at = null
                 )
-            }
-            parts.forEach { part ->
-                database.paymentsOutgoingQueries.insertPartLink(part_id = part.id, parent_id = parentId)
+                parts.forEach { part ->
+                    database.paymentsOutgoingQueries.insertPartLink(part_id = part.id, parent_id = parentId)
+                }
             }
             didSaveWalletPayment(parentId, database)
         }
