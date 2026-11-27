@@ -207,6 +207,8 @@ fun SpendFromChannelAddress(
                                         is SpendChannelAddressResult.Failure.UnhandledChannelState -> stringResource(R.string.spendchanneladdress_error_channel_state, details.state)
                                         is SpendChannelAddressResult.Failure.MissingChannelState -> stringResource(R.string.spendchanneladdress_error_no_channel_matching)
                                         is SpendChannelAddressResult.Failure.SigningFailure -> stringResource(R.string.spendchanneladdress_error_sig_failed)
+                                        is SpendChannelAddressResult.Failure.SpendsChannelFundingOutpoint -> stringResource(R.string.spendchanneladdress_error_spends_funding)
+                                        is SpendChannelAddressResult.Failure.LocalChannelsNotLoaded -> stringResource(R.string.spendchanneladdress_error_channels_not_loaded)
                                     }
                                 }
                             },

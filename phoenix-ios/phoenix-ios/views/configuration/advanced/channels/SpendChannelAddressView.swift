@@ -245,6 +245,14 @@ struct SpendChannelAddressView: View {
 						log.error("error, signing has failed")
 						state = SpendChannelAddressState.error(message: "Failed to sign transaction.")
 
+					case _ as SpendChannelAddressResult.FailureSpendsChannelFundingOutpoint:
+						log.error("error, transaction spends the channel's funding outpoint")
+						state = SpendChannelAddressState.error(message: "Refused: this transaction spends the funding output of your channel, not a mistaken deposit.")
+
+					case _ as SpendChannelAddressResult.FailureLocalChannelsNotLoaded:
+						log.error("error, local channels not loaded")
+						state = SpendChannelAddressState.error(message: "Your channels are not loaded yet, try again in a moment.")
+
 					default:
 						// limitation of KMP/SKIE, sealed class are converted to enums which means there's a default hypothetical
 						log.info("error, result is unhandled")

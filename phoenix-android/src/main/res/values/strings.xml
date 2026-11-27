@@ -348,6 +348,8 @@
     <string translatable="false" name="spendchanneladdress_error_remote_funding_pubkey">Invalid remote funding pubkey [%1$s]</string>
     <string translatable="false" name="spendchanneladdress_error_remote_nonce">Malformed remote nonce</string>
     <string translatable="false" name="spendchanneladdress_error_sig_failed">Failed to sign transaction</string>
+    <string translatable="false" name="spendchanneladdress_error_spends_funding">Refused: this transaction spends the funding output of your channel, not a mistaken deposit</string>
+    <string translatable="false" name="spendchanneladdress_error_channels_not_loaded">Your channels are not loaded yet, try again in a moment</string>
 
     <!-- home: balance section & misc -->
 
