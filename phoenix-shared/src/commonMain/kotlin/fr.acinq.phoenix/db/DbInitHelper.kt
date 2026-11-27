@@ -99,8 +99,8 @@ class IncomingPaymentAdapter(val onError: (String) -> Unit) : ColumnAdapter<Inco
     override fun decode(databaseValue: ByteArray): IncomingPayment {
         return fr.acinq.lightning.serialization.payment.Serialization.deserialize(databaseValue).getOrNull()
             ?.let { it as IncomingPayment }
-            ?: onError("cannot deserialize ${databaseValue.toHexString()}").let {
-                throw RuntimeException("cannot deserialize ${databaseValue.toHexString()}")
+            ?: onError("cannot deserialize ${databaseValue.size} bytes").let {
+                throw RuntimeException("cannot deserialize ${databaseValue.size} bytes")
             }
     }
 
@@ -111,8 +111,8 @@ class OutgoingPaymentAdapter(val onError: (String) -> Unit) : ColumnAdapter<Outg
     override fun decode(databaseValue: ByteArray): OutgoingPayment =
         fr.acinq.lightning.serialization.payment.Serialization.deserialize(databaseValue).getOrNull()
             ?.let { it as OutgoingPayment }
-            ?: onError("cannot deserialize ${databaseValue.toHexString()}").let {
-                throw RuntimeException("cannot deserialize ${databaseValue.toHexString()}")
+            ?: onError("cannot deserialize ${databaseValue.size} bytes").let {
+                throw RuntimeException("cannot deserialize ${databaseValue.size} bytes")
             }
 
     override fun encode(value: OutgoingPayment): ByteArray = fr.acinq.lightning.serialization.payment.Serialization.serialize(value)
@@ -121,7 +121,7 @@ class OutgoingPaymentAdapter(val onError: (String) -> Unit) : ColumnAdapter<Outg
 object WalletPaymentAdapter : ColumnAdapter<WalletPayment, ByteArray> {
     override fun decode(databaseValue: ByteArray): WalletPayment =
         fr.acinq.lightning.serialization.payment.Serialization.deserialize(databaseValue).getOrNull()
-            ?: throw RuntimeException("cannot deserialize ${databaseValue.toHexString()}")
+            ?: throw RuntimeException("cannot deserialize ${databaseValue.size} bytes")
 
     override fun encode(value: WalletPayment): ByteArray = fr.acinq.lightning.serialization.payment.Serialization.serialize(value)
 }
@@ -129,7 +129,7 @@ object WalletPaymentAdapter : ColumnAdapter<WalletPayment, ByteArray> {
 object ContactInfoAdapter : ColumnAdapter<ContactInfo, ByteArray> {
     override fun decode(databaseValue: ByteArray): ContactInfo =
         fr.acinq.phoenix.db.serialization.contacts.Serialization.deserialize(databaseValue).getOrNull()
-            ?: throw RuntimeException("cannot deserialize ${databaseValue.toHexString()}")
+            ?: throw RuntimeException("cannot deserialize ${databaseValue.size} bytes")
 
     override fun encode(value: ContactInfo): ByteArray = fr.acinq.phoenix.db.serialization.contacts.Serialization.serialize(value)
 }
