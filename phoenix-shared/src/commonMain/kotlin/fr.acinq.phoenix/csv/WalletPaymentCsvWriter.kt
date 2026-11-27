@@ -112,6 +112,7 @@ class WalletPaymentCsvWriter(val configuration: Configuration) : CsvWriter() {
     ) {
         val dateStr = Instant.fromEpochMilliseconds(timestamp).toString() // ISO-8601 format
         val originalFiat = metadata?.originalFiat
+        // Free-text fields that may be chosen by a third party must go through `neutralizeFormula`.
         addRow(
             dateStr,
             id.toString(),
@@ -126,10 +127,10 @@ class WalletPaymentCsvWriter(val configuration: Configuration) : CsvWriter() {
             details.paymentHash?.toHex() ?: "",
             if (configuration.includesOriginDestination) details.txId?.toString() ?: "" else "",
             details.confirmedAt?.let { Instant.fromEpochMilliseconds(it).toString() } ?: "",
-            if (configuration.includesOriginDestination) details.destination ?: "" else "",
+            if (configuration.includesOriginDestination) neutralizeFormula(details.destination ?: "") else "",
             if (configuration.includesDescription) listOf(
                 details.description, metadata?.userDescription, metadata?.userNotes, metadata?.lnurl?.pay?.metadata?.longDesc
-            ).mapNotNull { it.takeIf { !it.isNullOrBlank() } }.joinToString("\n---\n") else "",
+            ).mapNotNull { it.takeIf { !it.isNullOrBlank() } }.joinToString("\n---\n").let { neutralizeFormula(it) } else "",
         )
     }
 
