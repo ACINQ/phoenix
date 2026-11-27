@@ -108,10 +108,10 @@ class Keychain_Wallet {
 					enabledSecurity.insert(.passcodeFallback)
 				}
 			}
-			if self._getPin(.lockPin) != nil {
+			if self._hasPin(.lockPin) {
 				enabledSecurity.insert(.lockPin)
 			}
-			if self._getPin(.spendingPin) != nil {
+			if self._hasPin(.spendingPin) {
 				enabledSecurity.insert(.spendingPin)
 			}
 		}
@@ -327,6 +327,8 @@ class Keychain_Wallet {
 			
 		} catch {
 			log.error("keychain.read(acct: \(key.debugName)): error: \(error)")
+			// Fail closed: a read error must not disable biometrics. The error is not cached, so the next call reads again.
+			return true
 		}
 		
 		_cached_softBiometrics = enabled
@@ -424,6 +426,8 @@ class Keychain_Wallet {
 			
 		} catch {
 			log.error("keychain.read(acct: \(key.debugName)): error: \(error)")
+			// Fail closed: a read error must not enable the passcode fallback. The error is not cached, so the next call reads again.
+			return false
 		}
 		
 		_cached_passcodeFallback = enabled
@@ -509,6 +513,15 @@ class Keychain_Wallet {
 	
 	private func _getPin(_ type: PinType) -> String? {
 		
+		return _readPin(type).pin
+	}
+	
+	/// Reads the PIN, using the cache when possible.
+	///
+	/// A failed keychain read is NOT cached, and is reported via `failed`: it must not be mistaken for "no PIN is set",
+	/// otherwise a transient error would silently drop the PIN from the enabled security options for the rest of the process.
+	private func _readPin(_ type: PinType) -> (pin: String?, failed: Bool) {
+		
 		#if DEBUG
 		dispatchPrecondition(condition: .onQueue(queue))
 		#endif
@@ -516,11 +529,11 @@ class Keychain_Wallet {
 		switch type {
 		case .lockPin:
 			if let cachedValue = _cached_lockPin {
-				return cachedValue
+				return (cachedValue, false)
 			}
 		case .spendingPin:
 			if let cachedValue = _cached_spendingPin {
-				return cachedValue
+				return (cachedValue, false)
 			}
 		}
 		
@@ -539,13 +552,14 @@ class Keychain_Wallet {
 			
 		} catch {
 			log.error("keychain.read(acct: \(key.debugName)): error: \(error)")
+			return (nil, true)
 		}
 		
 		switch type {
 			case .lockPin     : _cached_lockPin = pin
 			case .spendingPin : _cached_spendingPin = pin
 		}
-		return pin
+		return (pin, false)
 	}
 	
 	func hasPin(_ type: PinType) -> Bool {
@@ -557,7 +571,9 @@ class Keychain_Wallet {
 	
 	private func _hasPin(_ type: PinType) -> Bool {
 		
-		return _getPin(type) != nil
+		// If the PIN cannot be read, fail closed: assume it is set.
+		let result = _readPin(type)
+		return result.failed || result.pin != nil
 	}
 	
 	func setInvalidPin(
