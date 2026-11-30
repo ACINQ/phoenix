@@ -21,6 +21,7 @@
 		960318CE2FDAF55E00B0D96A /* SwapInSigner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 960318CD2FDAF54A00B0D96A /* SwapInSigner.swift */; };
 		9663C9C82F3E314700B9052A /* SpendChannelAddressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9663C9C72F3E314700B9052A /* SpendChannelAddressView.swift */; };
 		96D1C4CE2FDC612000318BA1 /* TextInputField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96D1C4CD2FDC611B00318BA1 /* TextInputField.swift */; };
+		A1B2C3D42FE0000200A0C0E1 /* UnsignedTxDetails.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42FE0000100A0C0E1 /* UnsignedTxDetails.swift */; };
 		96EAD39F306EA66D0022AA97 /* ScreenshotProtected.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96EAD39E306EA6680022AA97 /* ScreenshotProtected.swift */; };
 		C8D7A70EFE0F071ACA0AE246 /* QRCodeScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8D7A607F036B3184C3D6EED /* QRCodeScanner.swift */; };
 		C8D7A74B29EAFF2EBD73BC6B /* ConfigurationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8D7AFF1A7C09789C6CF2D06 /* ConfigurationView.swift */; };
@@ -533,6 +534,7 @@
 		9663C9C72F3E314700B9052A /* SpendChannelAddressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpendChannelAddressView.swift; sourceTree = "<group>"; };
 		968B38392AC34C260030DBF4 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = fr; path = fr.lproj/liquidity.html; sourceTree = "<group>"; };
 		96D1C4CD2FDC611B00318BA1 /* TextInputField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextInputField.swift; sourceTree = "<group>"; };
+		A1B2C3D42FE0000100A0C0E1 /* UnsignedTxDetails.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnsignedTxDetails.swift; sourceTree = "<group>"; };
 		96DB8DAF2AC4A260007D3D54 /* cs */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = cs; path = cs.lproj/liquidity.html; sourceTree = "<group>"; };
 		96EAD39E306EA6680022AA97 /* ScreenshotProtected.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotProtected.swift; sourceTree = "<group>"; };
 		C8D7A1F8A123C59199C182C2 /* ElectrumConfigurationView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ElectrumConfigurationView.swift; sourceTree = "<group>"; };
@@ -988,6 +990,7 @@
 				DC0E31BA26EFDED4002071C6 /* VSlider.swift */,
 				DC5F96EF2E1D61690052CDE6 /* WalletImage.swift */,
 				96D1C4CD2FDC611B00318BA1 /* TextInputField.swift */,
+				A1B2C3D42FE0000100A0C0E1 /* UnsignedTxDetails.swift */,
 			);
 			path = widgets;
 			sourceTree = "<group>";
@@ -2253,6 +2256,7 @@
 				DCD1208728663F4A00EB39C5 /* TransactionsView.swift in Sources */,
 				DC70A99C2BBB6093002DBFF8 /* InboundFeeWarning.swift in Sources */,
 				96D1C4CE2FDC612000318BA1 /* TextInputField.swift in Sources */,
+				A1B2C3D42FE0000200A0C0E1 /* UnsignedTxDetails.swift in Sources */,
 				DC8D94142CA7015F00EE844E /* ChannelFundingProblem.swift in Sources */,
 				DC46BAF326CACCF700E760A6 /* KotlinExtensions+Other.swift in Sources */,
 				DCB5D2DF280879460020B8F5 /* DeviceInfo.swift in Sources */,

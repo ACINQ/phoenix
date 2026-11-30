@@ -1051,4 +1051,10 @@
     <string name="wallet_edit_secret_description">Wallet will not be visible in selector screens. To access the wallet, you must enter its lock PIN.</string>
     <string name="wallet_edit_pick_avatar">Pick an avatar</string>
 
+    <!-- summary of a transaction signed in a debugging tool -->
+
+    <string name="unsignedtx_details_title" translatable="false">Summary of the transaction signed:</string>
+    <string name="unsignedtx_details_output" translatable="false">%1$s to %2$s</string>
+    <string name="unsignedtx_details_unknown_script" translatable="false">a non-standard script</string>
+
 </resources>
