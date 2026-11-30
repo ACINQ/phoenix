@@ -165,9 +165,13 @@ struct SpendChannelAddressView: View {
 					Text("Copy data")
 				}
 			}
+			.buttonStyle(.borderedProminent)
+			.buttonBorderShape(.capsule)
 			.padding(4)
 			.frame(maxWidth: .infinity)
 		}
+
+		UnsignedTxDetails(rawTx: unsignedTx)
 	}
 
 	@ViewBuilder
