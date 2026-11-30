@@ -45,12 +45,13 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import fr.acinq.phoenix.PhoenixBusiness
 import fr.acinq.phoenix.android.R
-import fr.acinq.phoenix.android.components.buttons.BorderButton
+import fr.acinq.phoenix.android.components.buttons.FilledButton
 import fr.acinq.phoenix.android.components.buttons.Button
 import fr.acinq.phoenix.android.components.layouts.Card
 import fr.acinq.phoenix.android.components.layouts.DefaultScreenHeader
 import fr.acinq.phoenix.android.components.layouts.DefaultScreenLayout
 import fr.acinq.phoenix.android.components.ProgressView
+import fr.acinq.phoenix.android.components.UnsignedTxDetails
 import fr.acinq.phoenix.android.components.inputs.TextInput
 import fr.acinq.phoenix.android.components.feedback.ErrorMessage
 import fr.acinq.phoenix.android.utils.copyToClipboard
@@ -118,6 +119,7 @@ fun SwapInSignerView(
         when (state) {
             is LegacySwapInSignerState -> {
                 SignLegacySwapInView(
+                    business = business,
                     state = state,
                     onResetState = { vm.state.value = LegacySwapInSignerState.Init },
                     onSign = { vm.signLegacy(it) }
@@ -125,6 +127,7 @@ fun SwapInSignerView(
             }
             is TaprootSwapInSignerState -> {
                 SignTaprootSwapInView(
+                    business = business,
                     state = state,
                     onResetState = { vm.state.value = TaprootSwapInSignerState.Init },
                     onSign = { unsignedTx, serverNonce -> vm.signTaproot(unsignedTx, serverNonce) }
@@ -136,6 +139,7 @@ fun SwapInSignerView(
 
 @Composable
 private fun SignLegacySwapInView(
+    business: PhoenixBusiness,
     state: LegacySwapInSignerState,
     onResetState: () -> Unit,
     onSign: (String) -> Unit,
@@ -185,7 +189,7 @@ private fun SignLegacySwapInView(
                 SigLabelValue(label = stringResource(id = R.string.walletinfo_swapin_user_pubkey), value = state.result.userPubkey)
                 SigLabelValue(label = stringResource(id = R.string.swapin_signer_signed_sig), value = state.result.userSignature)
                 Spacer(modifier = Modifier.height(16.dp))
-                BorderButton(
+                FilledButton(
                     text = stringResource(id = R.string.btn_copy),
                     icon = R.drawable.ic_copy,
                     onClick = {
@@ -217,11 +221,15 @@ private fun SignLegacySwapInView(
             }
         }
     }
+    if (state is LegacySwapInSignerState.Signed) {
+        UnsignedTxDetails(business = business, rawTx = txInput)
+    }
     Spacer(modifier = Modifier.height(40.dp))
 }
 
 @Composable
 private fun SignTaprootSwapInView(
+    business: PhoenixBusiness,
     state: TaprootSwapInSignerState,
     onResetState: () -> Unit,
     onSign: (String, String) -> Unit,
@@ -291,7 +299,7 @@ private fun SignTaprootSwapInView(
                 SigLabelValue(label = "User nonce", value = state.result.userNonce)
                 SigLabelValue(label = stringResource(id = R.string.swapin_signer_signed_sig), value = state.result.userSignature)
                 Spacer(modifier = Modifier.height(16.dp))
-                BorderButton(
+                FilledButton(
                     text = stringResource(id = R.string.btn_copy),
                     icon = R.drawable.ic_copy,
                     onClick = {
@@ -327,6 +335,9 @@ private fun SignTaprootSwapInView(
                 )
             }
         }
+    }
+    if (state is TaprootSwapInSignerState.Signed) {
+        UnsignedTxDetails(business = business, rawTx = txInput)
     }
     Spacer(modifier = Modifier.height(40.dp))
 }

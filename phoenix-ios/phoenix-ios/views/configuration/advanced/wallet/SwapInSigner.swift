@@ -122,9 +122,9 @@ struct SwapInSignerView: View {
 
 		switch state {
 		case .legacy_success(let txId, let userPubkey, let userSignature):
-			section_success(txId: txId, userPubkey: userPubkey, userSignature: userSignature, userRefundKey: nil, userNonce: nil)
+			section_success(txId: txId, userPubkey: userPubkey, userSignature: userSignature, userRefundKey: nil, userNonce: nil, unsignedTx: legacyUnsignedTx)
 		case .taproot_success(let txId, let userPubkey, let userSignature, let userRefundKey, let userNonce):
-			section_success(txId: txId, userPubkey: userPubkey, userSignature: userSignature, userRefundKey: userRefundKey, userNonce: userNonce)
+			section_success(txId: txId, userPubkey: userPubkey, userSignature: userSignature, userRefundKey: userRefundKey, userNonce: userNonce, unsignedTx: taprootUnsignedTx)
 		case .processing:
 			Section {
 				Text("Signing...").frame(maxWidth: .infinity, alignment: .center)
@@ -182,7 +182,7 @@ struct SwapInSignerView: View {
 	}
 
 	@ViewBuilder
-	private func section_success(txId: String, userPubkey: String, userSignature: String, userRefundKey: String?, userNonce: String?) -> some View {
+	private func section_success(txId: String, userPubkey: String, userSignature: String, userRefundKey: String?, userNonce: String?, unsignedTx: String) -> some View {
 		Section {
 			VStack(alignment: .leading, spacing: 5) {
 				Text("Tx id").fontWeight(.bold)
@@ -228,9 +228,13 @@ struct SwapInSignerView: View {
 					Text("Copy data")
 				}
 			}
+			.buttonStyle(.borderedProminent)
+			.buttonBorderShape(.capsule)
 			.padding(4)
 			.frame(maxWidth: .infinity)
 		}
+
+		UnsignedTxDetails(rawTx: unsignedTx)
 	}
 
 	private func callSwapInSignLegacy() async {
