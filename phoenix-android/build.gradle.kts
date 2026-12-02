@@ -63,8 +63,6 @@ android {
 
     buildFeatures {
         compose = true
-        viewBinding = true
-        dataBinding = true
         buildConfig = true
     }
 
@@ -107,7 +105,6 @@ dependencies {
     implementation("androidx.compose.ui:ui:${libs.versions.androidx.compose.common.get()}")
     implementation("androidx.compose.ui:ui-tooling:${libs.versions.androidx.compose.common.get()}")
     implementation("androidx.compose.ui:ui-util:${libs.versions.androidx.compose.common.get()}")
-    implementation("androidx.compose.ui:ui-viewbinding:${libs.versions.androidx.compose.common.get()}")
     implementation("androidx.compose.foundation:foundation:${libs.versions.androidx.compose.common.get()}")
     implementation("androidx.compose.foundation:foundation-layout:${libs.versions.androidx.compose.common.get()}")
     implementation("androidx.compose.runtime:runtime-livedata:${libs.versions.androidx.compose.common.get()}")
