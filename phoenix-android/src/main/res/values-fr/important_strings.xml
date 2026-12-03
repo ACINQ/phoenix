@@ -448,7 +448,7 @@
     <string name="outgoing_failuremessage_invalid_id">L\'identifiant du paiement n\'est pas valide. Réessayez.</string>
     <string name="outgoing_failuremessage_not_connected">Votre canal de paiement n\'est pas encore connecté. Réessayez une fois que la connexion est stable.</string>
     <string name="outgoing_failuremessage_channel_opening">Votre canal de paiement est toujours en cours d\'ouverture. Attendez et réessayez.</string>
-    <string name="outgoing_failuremessage_unsupported_features">Cette requête de paiement utilise des fonctionnalités non supportées. Assurez-vous que Phoenix soit à jour.</string>
+    <string name="outgoing_failuremessage_unsupported_features">Cette requête de paiement utilise des fonctionnalités non prises en charge. Assurez-vous de disposer de la dernière version de Phoenix.</string>
     <string name="outgoing_failuremessage_invalid_amount">Le montant du paiement n\'est pas valide.</string>
     <string name="outgoing_failuremessage_no_available_channels">Le paiement n\'a pas pu être envoyé via les canaux disponibles.</string>
     <string name="outgoing_failuremessage_unknown">Une erreur inconnue s\'est produite et le paiement a échoué.</string>
