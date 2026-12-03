@@ -27,6 +27,3 @@ apk
 logs/
 mapping
 
-# LangTool
-.langtool/deepl.authtoken
-
