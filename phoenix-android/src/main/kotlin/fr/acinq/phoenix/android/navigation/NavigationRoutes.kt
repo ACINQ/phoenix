@@ -58,6 +58,7 @@ sealed class Screen(val route: String) {
             data object FinalWallet: Screen("settings/walletinfo/final")
             data object FinalWalletRefund: Screen("settings/walletinfo/finalrefund")
             data object SwapInRefund: Screen("settings/walletinfo/swapinrefund")
+            data object SwapInRejectedRefund: Screen("settings/walletinfo/swapinrejectedrefund")
         }
         data object LiquidityPolicy: Screen("settings/liquiditypolicy")
         data object LiquidityRequest: Screen("settings/requestliquidity")

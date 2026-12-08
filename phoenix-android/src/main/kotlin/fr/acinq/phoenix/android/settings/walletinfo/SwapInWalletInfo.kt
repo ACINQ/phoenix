@@ -76,6 +76,7 @@ fun SwapInWallet(
     onViewChannelPolicyClick: () -> Unit,
     onAdvancedClick: () -> Unit,
     onSpendRefundable: () -> Unit,
+    onSpendRejected: () -> Unit,
 ) {
     val btcUnit = LocalBitcoinUnits.current.primary
 
@@ -156,6 +157,10 @@ fun SwapInWallet(
 
                 if (wallet.deeplyConfirmed.balance > 0.sat) {
                     ReadyForSwapView(business = business, wallet = wallet)
+                }
+
+                if (wallet.rejected.balance > 0.sat) {
+                    RejectedView(wallet = wallet, onSpendRejected = onSpendRejected)
                 }
 
                 if (wallet.lockedUntilRefund.balance > 0.sat) {
@@ -306,6 +311,27 @@ private fun RefundView(
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = stringResource(id = R.string.walletinfo_onchain_swapin_refund_description),
+                style = MaterialTheme.typography.body1.copy(fontSize = 14.sp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun RejectedView(
+    wallet: WalletState.WalletWithConfirmations,
+    onSpendRejected: () -> Unit,
+) {
+    CardHeader(text = stringResource(id = R.string.walletinfo_onchain_swapin_peer_rejected_title))
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        onClick = onSpendRejected,
+    ) {
+        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+            BalanceRow(balance = wallet.rejected.balance.toMilliSatoshi())
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = stringResource(id = R.string.walletinfo_onchain_swapin_peer_rejected_description),
                 style = MaterialTheme.typography.body1.copy(fontSize = 14.sp),
             )
         }

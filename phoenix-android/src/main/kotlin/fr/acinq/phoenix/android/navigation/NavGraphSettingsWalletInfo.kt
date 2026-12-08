@@ -25,6 +25,7 @@ import fr.acinq.phoenix.android.WalletId
 import fr.acinq.phoenix.android.settings.walletinfo.FinalWalletInfo
 import fr.acinq.phoenix.android.settings.walletinfo.FinalWalletRefundView
 import fr.acinq.phoenix.android.settings.walletinfo.SendSwapInRefundView
+import fr.acinq.phoenix.android.settings.walletinfo.SwapInRefundSource
 import fr.acinq.phoenix.android.settings.walletinfo.SwapInAddresses
 import fr.acinq.phoenix.android.settings.walletinfo.SwapInSignerView
 import fr.acinq.phoenix.android.settings.walletinfo.SwapInWallet
@@ -60,6 +61,7 @@ fun NavGraphBuilder.walletInfoNavGraph(navController: NavController, appViewMode
                 onViewChannelPolicyClick = { navController.navigate(Screen.BusinessNavGraph.LiquidityPolicy.route) },
                 onAdvancedClick = { navController.navigate(Screen.BusinessNavGraph.WalletInfo.SwapInSigner.route) },
                 onSpendRefundable = { navController.navigate(Screen.BusinessNavGraph.WalletInfo.SwapInRefund.route) },
+                onSpendRejected = { navController.navigate(Screen.BusinessNavGraph.WalletInfo.SwapInRejectedRefund.route) },
             )
         }
     }
@@ -73,7 +75,11 @@ fun NavGraphBuilder.walletInfoNavGraph(navController: NavController, appViewMode
     }
 
     businessComposable(Screen.BusinessNavGraph.WalletInfo.SwapInRefund.route, appViewModel) { _, walletId, business ->
-        SendSwapInRefundView(walletId = walletId, business = business, onBackClick = { navController.popBackStack() })
+        SendSwapInRefundView(walletId = walletId, business = business, source = SwapInRefundSource.Expired, onBackClick = { navController.popBackStack() })
+    }
+
+    businessComposable(Screen.BusinessNavGraph.WalletInfo.SwapInRejectedRefund.route, appViewModel) { _, walletId, business ->
+        SendSwapInRefundView(walletId = walletId, business = business, source = SwapInRefundSource.Rejected, onBackClick = { navController.popBackStack() })
     }
 
     businessComposable(Screen.BusinessNavGraph.WalletInfo.FinalWalletRefund.route, appViewModel) { _, walletId, business ->

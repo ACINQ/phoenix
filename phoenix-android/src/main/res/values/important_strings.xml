@@ -95,6 +95,8 @@
 
     <string name="home_swapin_expired_title">Expired</string>
     <string name="home_swapin_expired_desc">Cannot be swapped anymore, after 4 months waiting. These funds must be spent manually.</string>
+    <string name="home_swapin_peer_rejected_title">Rejected</string>
+    <string name="home_swapin_peer_rejected_desc">Cannot be swapped. These funds can be spent right away.</string>
 
     <string name="home_final_title">Final wallet</string>
     <string name="home_final_desc">These funds come from closed Lightning channels. They must be spent manually.</string>
@@ -346,6 +348,8 @@
 
     <string name="walletinfo_onchain_swapin_refund_title">Cancelled funds</string>
     <string name="walletinfo_onchain_swapin_refund_description">These funds were not swapped in time. Tap to spend.</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_title">Rejected funds</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_description">These funds cannot be swapped. Tap to spend.</string>
 
     <string name="walletinfo_onchain_final_about">The final wallet is where funds are sent when your Lightning channels are closed or when there is a problem. It usually should be empty.</string>
 
@@ -458,11 +462,11 @@
     <string name="outgoing_failuremessage_noroutefound">Recipient is not reachable, or does not have enough inbound liquidity.</string>
     <string name="outgoing_failuremessage_unknown">An unknown error occurred and payment has failed.</string>
     <string name="outgoing_failuremessage_restarted">The wallet was restarted while the payment was processing.</string>
+    <string name="outgoing_failuremessage_invoice_too_large">The invoice is too large to be paid.</string>
 
     <!-- spliceout: low feerate disclaimer -->
 
     <string name="spliceout_low_feerate_dialog_title">Low feerate!</string>
-    <string name="outgoing_failuremessage_invoice_too_large">The invoice is too large to be paid.</string>
     <string name="spliceout_low_feerate_dialog_body1">Transactions with insufficient feerate may linger for days or weeks without confirming.</string>
     <string name="spliceout_low_feerate_dialog_body2">Choosing the feerate is your responsibility. Once sent, this transaction cannot be cancelled, only accelerated with higher fees.</string>
     <string name="spliceout_low_feerate_dialog_body3">Are you sure you want to proceed?</string>
@@ -488,6 +492,13 @@
     <string name="swapinrefund_failed_address">This address is not valid.</string>
     <string name="swapinrefund_failed_cannot_create">Cannot create the refund transaction.</string>
     <string name="swapinrefund_success">Transaction published.</string>
+    <string name="swapinrefund_peer_rejected_title">Spend rejected swap-ins</string>
+    <string name="swapinrefund_peer_rejected_none_available_label">No rejected swap-ins.</string>
+    <string name="swapinrefund_peer_rejected_instructions_1">Use this screen to spend all the deposits on the swap-in wallet that cannot be swapped.</string>
+    <string name="swapinrefund_peer_rejected_failed_peer">The transaction could not be signed: %1$s</string>
+    <string name="swapinrefund_peer_rejected_failed_disconnected">Not connected. Wait for a stable connection and try again.</string>
+    <string name="swapinrefund_peer_rejected_failed_timeout">The request timed out. Please try again.</string>
+    <string name="swapinrefund_peer_rejected_failed_wallet_changed">Your swap-in wallet has changed. Please estimate the fees again.</string>
     <string name="swapinrefund_success_details">You can find the transaction below. It will not appear in your payments history, so make a copy of its ID now if needed.</string>
 
     <!-- Final wallet refund -->

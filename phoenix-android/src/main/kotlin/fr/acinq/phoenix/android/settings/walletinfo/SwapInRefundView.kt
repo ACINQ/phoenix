@@ -46,6 +46,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import fr.acinq.bitcoin.Satoshi
 import fr.acinq.lightning.blockchain.electrum.balance
 import fr.acinq.lightning.blockchain.fee.FeeratePerByte
+import fr.acinq.lightning.io.RejectedSwapInRefundResult
 import fr.acinq.lightning.utils.sat
 import fr.acinq.lightning.utils.toMilliSatoshi
 import fr.acinq.phoenix.PhoenixBusiness
@@ -78,13 +79,23 @@ import fr.acinq.phoenix.utils.Parser
 fun SendSwapInRefundView(
     walletId: WalletId,
     business: PhoenixBusiness,
+    source: SwapInRefundSource,
     onBackClick: () -> Unit,
 ) {
     val swapInWallet by business.peerManager.swapInWallet.collectAsState()
-    val availableForRefund = swapInWallet?.readyForRefund?.balance
+    val availableForRefund = when (source) {
+        SwapInRefundSource.Expired -> swapInWallet?.readyForRefund?.balance
+        SwapInRefundSource.Rejected -> swapInWallet?.rejected?.balance
+    }
 
     DefaultScreenLayout(isScrollable = false) {
-        DefaultScreenHeader(onBackClick = onBackClick, title = stringResource(id = R.string.swapinrefund_title))
+        DefaultScreenHeader(
+            onBackClick = onBackClick,
+            title = when (source) {
+                SwapInRefundSource.Expired -> stringResource(id = R.string.swapinrefund_title)
+                SwapInRefundSource.Rejected -> stringResource(id = R.string.swapinrefund_peer_rejected_title)
+            }
+        )
 
         when (availableForRefund) {
             null -> {
@@ -92,7 +103,7 @@ fun SendSwapInRefundView(
             }
 
             else -> {
-                AvailableForRefundView(walletId = walletId, business = business, availableForRefund = availableForRefund)
+                AvailableForRefundView(walletId = walletId, business = business, source = source, availableForRefund = availableForRefund)
             }
         }
     }
@@ -102,11 +113,12 @@ fun SendSwapInRefundView(
 private fun AvailableForRefundView(
     walletId: WalletId,
     business: PhoenixBusiness,
+    source: SwapInRefundSource,
     availableForRefund: Satoshi,
 ) {
     val electrumClient = business.electrumClient
     val walletManager = business.walletManager
-    val vm = viewModel<SwapInRefundViewModel>(factory = SwapInRefundViewModel.Factory(business.peerManager, walletManager, electrumClient))
+    val vm = viewModel<SwapInRefundViewModel>(key = source.name, factory = SwapInRefundViewModel.Factory(business.peerManager, walletManager, electrumClient, source))
     val state = vm.state
     val keyboardManager = LocalSoftwareKeyboardController.current
 
@@ -131,7 +143,10 @@ private fun AvailableForRefundView(
         Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
             if (availableForRefund == 0.sat) {
                 Text(
-                    text = stringResource(id = R.string.swapinrefund_none_available_label),
+                    text = when (source) {
+                        SwapInRefundSource.Expired -> stringResource(id = R.string.swapinrefund_none_available_label)
+                        SwapInRefundSource.Rejected -> stringResource(id = R.string.swapinrefund_peer_rejected_none_available_label)
+                    },
                     style = MaterialTheme.typography.caption,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -151,7 +166,12 @@ private fun AvailableForRefundView(
 
                 Card(internalPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp), modifier = Modifier.fillMaxWidth()) {
 
-                    Text(text = stringResource(id = R.string.swapinrefund_instructions_1))
+                    Text(
+                        text = when (source) {
+                            SwapInRefundSource.Expired -> stringResource(id = R.string.swapinrefund_instructions_1)
+                            SwapInRefundSource.Rejected -> stringResource(id = R.string.swapinrefund_peer_rejected_instructions_1)
+                        }
+                    )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(text = stringResource(id = R.string.swapinrefund_instructions_2))
                     Spacer(modifier = Modifier.height(24.dp))
@@ -276,6 +296,14 @@ private fun AvailableForRefundView(
                         is SwapInRefundState.Done.Failed.InvalidAddress -> stringResource(id = R.string.swapinrefund_failed_address)
                         is SwapInRefundState.Done.Failed.Error -> state.e.message
                         is SwapInRefundState.Done.Failed.CannotCreateTx -> stringResource(id = R.string.swapinrefund_failed_cannot_create)
+                        is SwapInRefundState.Done.Failed.WalletChanged -> stringResource(id = R.string.swapinrefund_peer_rejected_failed_wallet_changed)
+                        is SwapInRefundState.Done.Failed.RejectedRefundFailed -> when (val failure = state.failure) {
+                            is RejectedSwapInRefundResult.Failure.Disconnected -> stringResource(id = R.string.swapinrefund_peer_rejected_failed_disconnected)
+                            is RejectedSwapInRefundResult.Failure.Timeout -> stringResource(id = R.string.swapinrefund_peer_rejected_failed_timeout)
+                            is RejectedSwapInRefundResult.Failure.RejectedByPeer -> stringResource(id = R.string.swapinrefund_peer_rejected_failed_peer, failure.reason)
+                            is RejectedSwapInRefundResult.Failure.NothingToRefund -> stringResource(id = R.string.swapinrefund_failed_cannot_create)
+                            is RejectedSwapInRefundResult.Failure.InvalidSignatures -> stringResource(id = R.string.swapinrefund_failed_cannot_create)
+                        }
                     },
                     modifier = Modifier.fillMaxWidth(),
                     alignment = Alignment.CenterHorizontally,

@@ -135,7 +135,7 @@ private fun SwapInWalletView(
             content = {
                 swapInWallet?.let {
                     OnchainBalanceView(
-                        confirmed = (it.deeplyConfirmed + it.lockedUntilRefund + it.readyForRefund).balance,
+                        confirmed = (it.deeplyConfirmed + it.lockedUntilRefund + it.readyForRefund + it.rejected).balance,
                         unconfirmed = (it.unconfirmed + it.weaklyConfirmed).balance
                     )
                 } ?: ProgressView(text = stringResource(id = R.string.walletinfo_loading_data))

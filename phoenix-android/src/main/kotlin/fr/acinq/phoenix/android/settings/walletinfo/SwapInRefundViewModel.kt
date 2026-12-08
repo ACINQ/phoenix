@@ -29,6 +29,7 @@ import fr.acinq.bitcoin.utils.Either
 import fr.acinq.lightning.blockchain.electrum.ElectrumClient
 import fr.acinq.lightning.blockchain.fee.FeeratePerByte
 import fr.acinq.lightning.blockchain.fee.FeeratePerKw
+import fr.acinq.lightning.io.RejectedSwapInRefundResult
 import fr.acinq.phoenix.data.BitcoinUriError
 import fr.acinq.phoenix.managers.NodeParamsManager
 import fr.acinq.phoenix.managers.PeerManager
@@ -42,6 +43,9 @@ import kotlinx.coroutines.launch
 import org.slf4j.LoggerFactory
 
 
+/** Swap-in funds can be refunded unilaterally once they've expired, or cooperatively if our peer rejected them. */
+enum class SwapInRefundSource { Expired, Rejected }
+
 sealed class SwapInRefundState {
     data object Init : SwapInRefundState()
     data object GettingFee : SwapInRefundState()
@@ -53,6 +57,8 @@ sealed class SwapInRefundState {
             data class Error(val e: Throwable) : Failed()
             data object CannotCreateTx : Failed()
             data class InvalidAddress(val address: String, val error: BitcoinUriError) : Failed()
+            data class RejectedRefundFailed(val failure: RejectedSwapInRefundResult.Failure) : Failed()
+            data object WalletChanged : Failed()
         }
     }
 }
@@ -61,11 +67,15 @@ class SwapInRefundViewModel(
     private val peerManager: PeerManager,
     private val walletManager: WalletManager,
     private val electrumClient: ElectrumClient,
+    private val source: SwapInRefundSource,
 ) : ViewModel() {
 
     val log = LoggerFactory.getLogger(this::class.java)
 
     var state by mutableStateOf<SwapInRefundState>(SwapInRefundState.Init)
+
+    /** Feerate used to estimate the fees reviewed by the user. */
+    private var reviewedFeerate: FeeratePerKw? = null
 
     fun getFeeForRefund(address: String, feerate: FeeratePerByte) {
         if (state is SwapInRefundState.GettingFee) return
@@ -91,17 +101,25 @@ class SwapInRefundViewModel(
                             error = BitcoinUriError.InvalidScript(BitcoinError.InvalidScript)
                         )
                     } else {
-                        val res = swapInWallet.spendExpiredSwapIn(
-                            swapInKeys = keyManager.swapInOnChainWallet,
-                            scriptPubKey = script,
-                            feerate = FeeratePerKw(feerate)
-                        )
+                        val res = when (source) {
+                            SwapInRefundSource.Expired -> swapInWallet.spendExpiredSwapIn(
+                                swapInKeys = keyManager.swapInOnChainWallet,
+                                scriptPubKey = script,
+                                feerate = FeeratePerKw(feerate)
+                            )
+                            // The transaction is not signed yet: it will be signed with our peer when executing the refund.
+                            SwapInRefundSource.Rejected -> peerManager.getPeer().estimateFeeForRejectedSwapInRefund(
+                                scriptPubKey = script,
+                                feerate = FeeratePerKw(feerate)
+                            )
+                        }
                         state = if (res == null) {
                             log.error("could not generate a swap-in refund transaction")
                             SwapInRefundState.Done.Failed.CannotCreateTx
                         } else {
                             val (tx, fee) = res
-                            log.info("estimated fee=$fee for swap-in refund")
+                            log.info("estimated fee=$fee for swap-in refund (source=$source)")
+                            reviewedFeerate = FeeratePerKw(feerate)
                             SwapInRefundState.ReviewFee(fees = fee, transaction = tx)
                         }
                     }
@@ -118,9 +136,36 @@ class SwapInRefundViewModel(
             log.error("error when broadcasting swap-in refund tx=$tx: ", e)
             state = SwapInRefundState.Done.Failed.Error(e)
         }) {
-            electrumClient.broadcastTransaction(tx)
-            log.info("successfully broadcast tx=$tx for swap-in refund")
-            state = SwapInRefundState.Done.Success(tx)
+            val signedTx = when (source) {
+                SwapInRefundSource.Expired -> tx
+                SwapInRefundSource.Rejected -> {
+                    // The transaction that was reviewed only contains the destination script and the feerate: we need our peer to co-sign it.
+                    val scriptPubKey = tx.txOut.first().publicKeyScript
+                    val feerate = reviewedFeerate ?: run {
+                        state = SwapInRefundState.Done.Failed.CannotCreateTx
+                        return@launch
+                    }
+                    when (val res = peerManager.getPeer().spendRejectedSwapIns(scriptPubKey, feerate)) {
+                        is RejectedSwapInRefundResult.Failure -> {
+                            log.warn("could not sign refund for rejected swap-ins: $res")
+                            state = SwapInRefundState.Done.Failed.RejectedRefundFailed(res)
+                            return@launch
+                        }
+                        is RejectedSwapInRefundResult.Success -> when {
+                            // Our wallet may have changed since the user reviewed the fees: they must review them again.
+                            res.tx.txid != tx.txid -> {
+                                log.warn("rejected swap-ins refund doesn't match reviewed transaction (txId=${res.tx.txid}, expected=${tx.txid})")
+                                state = SwapInRefundState.Done.Failed.WalletChanged
+                                return@launch
+                            }
+                            else -> res.tx
+                        }
+                    }
+                }
+            }
+            electrumClient.broadcastTransaction(signedTx)
+            log.info("successfully broadcast tx=$signedTx for swap-in refund (source=$source)")
+            state = SwapInRefundState.Done.Success(signedTx)
         }
     }
 
@@ -128,10 +173,11 @@ class SwapInRefundViewModel(
         private val peerManager: PeerManager,
         private val walletManager: WalletManager,
         private val electrumClient: ElectrumClient,
+        private val source: SwapInRefundSource,
     ) : ViewModelProvider.Factory {
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
             @Suppress("UNCHECKED_CAST")
-            return SwapInRefundViewModel(peerManager, walletManager, electrumClient) as T
+            return SwapInRefundViewModel(peerManager, walletManager, electrumClient, source) as T
         }
     }
 }
