@@ -81,6 +81,12 @@ extension Lightning_kmpWalletState.WalletWithConfirmations {
 		return Bitcoin_kmpSatoshi(sat: balance)
 	}
 	
+	/// Utxos that were rejected by the server, and can be cooperatively refunded.
+	var rejectedBalance: Bitcoin_kmpSatoshi {
+		let balance = rejected.map { $0.amount.toLong() }.sum()
+		return Bitcoin_kmpSatoshi(sat: balance)
+	}
+	
 	var anyConfirmedBalance: Bitcoin_kmpSatoshi {
 		let anyConfirmedTx = weaklyConfirmed + deeplyConfirmed
 		let balance = anyConfirmedTx.map { $0.amount.toLong() }.sum()
@@ -88,7 +94,7 @@ extension Lightning_kmpWalletState.WalletWithConfirmations {
 	}
 	
 	var totalBalance: Bitcoin_kmpSatoshi {
-		// all: unconfirmed + weaklyConfirmed + deeplyConfirmed + lockedUntilRefund + readyForRefund
+		// all: unconfirmed + weaklyConfirmed + deeplyConfirmed + lockedUntilRefund + readyForRefund + rejected
 		let balance = all.map { $0.amount.toLong() }.sum()
 		return Bitcoin_kmpSatoshi(sat: balance)
 	}

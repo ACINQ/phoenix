@@ -29,6 +29,7 @@ struct IncomingBalancePopover: View {
 			group_fundsBeingConfirmed()
 			group_fundsConfirmedNotLocked()
 			group_fundsConfirmedExpired()
+			group_fundsRejected()
 			group_finalWalletBalance()
 		}
 		.padding(.vertical, 10)
@@ -215,6 +216,50 @@ struct IncomingBalancePopover: View {
 				
 				// Explanation line
 				Text("Cannot be swapped anymore, after 4 months waiting. These funds must be spent manually.")
+					.font(.callout)
+					.foregroundStyle(.secondary)
+				
+			} // </VStack>
+			.frame(maxWidth: .infinity, alignment: .leading)
+			.padding(10)
+			.background(Color(UIColor.secondarySystemGroupedBackground))
+			.cornerRadius(16)
+			.onTapGesture {
+				didTapSection_swapInWallet()
+			}
+			.padding(.horizontal, 10)
+		}
+	}
+	
+	@ViewBuilder
+	func group_fundsRejected() -> some View {
+		
+	#if DEBUG && false
+		let fundsRejected = swapInWallet.rejectedBalance.sat + 1_000_000
+	#else
+		let fundsRejected = swapInWallet.rejectedBalance.sat
+	#endif
+		
+		if fundsRejected > 0 {
+			VStack(alignment: HorizontalAlignment.leading, spacing: 5) {
+				
+				// Title line
+				HStack(alignment: VerticalAlignment.center, spacing: 4) {
+					
+					Image(systemName: "x.circle")
+					
+					let formatted = Utils.format(currencyPrefs, sat: fundsRejected)
+					if formatted.currency.type == .bitcoin {
+						Text("Rejected: ") + Text(verbatim: "+\(formatted.string)")
+					} else {
+						Text("Rejected: ") + Text(verbatim: "+≈\(formatted.string)")
+					}
+					
+				} // </HStack>
+				.font(.headline)
+				
+				// Explanation line
+				Text("Cannot be swapped. These funds can be spent right away.")
 					.font(.callout)
 					.foregroundStyle(.secondary)
 				
