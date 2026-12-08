@@ -462,6 +462,7 @@
     <!-- spliceout: low feerate disclaimer -->
 
     <string name="spliceout_low_feerate_dialog_title">Low feerate!</string>
+    <string name="outgoing_failuremessage_invoice_too_large">The invoice is too large to be paid.</string>
     <string name="spliceout_low_feerate_dialog_body1">Transactions with insufficient feerate may linger for days or weeks without confirming.</string>
     <string name="spliceout_low_feerate_dialog_body2">Choosing the feerate is your responsibility. Once sent, this transaction cannot be cancelled, only accelerated with higher fees.</string>
     <string name="spliceout_low_feerate_dialog_body3">Are you sure you want to proceed?</string>
