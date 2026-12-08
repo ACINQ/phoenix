@@ -301,7 +301,7 @@ struct SwapInSignerView: View {
 				case _ as TaprootSwapInSignerResult.FailureAddressIndexNotFound:
 					state = SwapInSignerState.error(message: "Address index not found")
 
-				case _ as TaprootSwapInSignerResult.FailureAddressIndexNotFound:
+				case _ as TaprootSwapInSignerResult.FailureNonceGenerationFailure:
 					state = SwapInSignerState.error(message: "Nonce generation failure")
 
 				case let failure as TaprootSwapInSignerResult.FailureTooManyInputs:
