@@ -10544,6 +10544,9 @@
         }
       }
     },
+    "Cannot be swapped. These funds can be spent right away." : {
+
+    },
     "Cannot create commit tx" : {
       "localizations" : {
         "ar" : {
@@ -10589,6 +10592,9 @@
           }
         }
       }
+    },
+    "Cannot create the refund transaction." : {
+
     },
     "Cannot start session" : {
       "localizations" : {
@@ -34894,6 +34900,9 @@
         }
       }
     },
+    "Not connected. Wait for a stable connection and try again." : {
+
+    },
     "Note: Server must have a certificate" : {
       "localizations" : {
         "ar" : {
@@ -41451,6 +41460,12 @@
         }
       }
     },
+    "Rejected" : {
+
+    },
+    "Rejected: " : {
+
+    },
     "Remote" : {
       "localizations" : {
         "ar" : {
@@ -46656,6 +46671,9 @@
         }
       }
     },
+    "Spend rejected swap-ins" : {
+
+    },
     "Spending = pouring water out\nReceiving = adding more water" : {
       "localizations" : {
         "ar" : {
@@ -49756,6 +49774,9 @@
         }
       }
     },
+    "The request timed out. Please try again." : {
+
+    },
     "The scanned QR code is not a bitcoin address" : {
       "comment" : "Error message - parsing bitcoin address",
       "localizations" : {
@@ -50143,6 +50164,9 @@
         }
       }
     },
+    "The transaction could not be signed: %@" : {
+
+    },
     "The transaction may take 30 minutes or more to confirm on the bitcoin blockchain" : {
       "localizations" : {
         "ar" : {
@@ -50372,6 +50396,9 @@
           }
         }
       }
+    },
+    "These funds cannot be swapped. Tap to spend." : {
+
     },
     "These funds come from closed Lightning channels. They must be spent manually." : {
       "localizations" : {
@@ -55000,6 +55027,9 @@
           }
         }
       }
+    },
+    "Use this screen to spend all the deposits on your swap-in wallet that cannot be swapped." : {
+
     },
     "Use this screen to spend all the deposits on your swap-in wallet that were not swapped in time and have now expired. This does not affect your existing Lightning channels, or the pending swap-ins." : {
       "localizations" : {
@@ -60237,6 +60267,9 @@
           }
         }
       }
+    },
+    "Your swap-in wallet has changed. Please prepare the transaction again." : {
+
     },
     "Your wallet is empty. The first payment you receive must be at least **%@**." : {
       "comment" : "Minimum amount description.",

@@ -125,7 +125,8 @@ extension Lightning_kmpWalletState.WalletWithConfirmations {
 		return Lightning_kmpWalletState.WalletWithConfirmations(
 			swapInParams: self.swapInParams,
 			currentBlockHeight: self.currentBlockHeight + diff,
-			all: self.all
+			all: self.all,
+			rejectedOutPoints: self.rejectedOutPoints
 		)
 	}
 	#endif
@@ -134,7 +135,8 @@ extension Lightning_kmpWalletState.WalletWithConfirmations {
 		return Lightning_kmpWalletState.WalletWithConfirmations(
 			swapInParams: LightningExposureKt.defaultSwapInParams(),
 			currentBlockHeight: 1,
-			all: []
+			all: [],
+			rejectedOutPoints: []
 		)
 	}
 }
