@@ -1,6 +1,6 @@
 [versions]
 lightningkmp = "1.13.3-SNAPSHOT"
-secp256k1 = "0.24.0" # keep in check with lightning-kmp secp version
+secp256k1 = "0.26.0" # keep in check with lightning-kmp secp version
 
 kotlin = "2.3.10"
 ktor = "3.4.0"
