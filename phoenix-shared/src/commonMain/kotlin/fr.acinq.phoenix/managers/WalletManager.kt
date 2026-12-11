@@ -71,7 +71,7 @@ class WalletManager(
      *
      * @param cloudKey
      *   We need a key to encypt/decrypt the blobs we store in the cloud.
-     *   And we prefer this key to be seperate from other keys.
+     *   And we prefer this key to be separate from other keys.
      *
      * @param cloudKeyHash
      *   Similar to the nodeIdHash, we need to store data in the cloud that's associated
