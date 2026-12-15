@@ -170,6 +170,7 @@
     <string name="send_offer_fetching">Recupero dettagli pagamento…</string>
     <string name="send_offer_failure_title">Il pagamento è fallito</string>
     <string name="send_offer_failure_timeout">Impossibile recuperare i dettagli del pagamento entro un tempo ragionevole.\n\nIl destinatario potrebbe essere offline o irraggiungibile.</string>
+    <string name="send_offer_failure_invalid_response">Impossibile recuperare i dettagli del pagamento.\n\nIl destinatario ha restituito una risposta non valida.</string>
 
     <string name="send_paymentmode_onchain">Paga on-chain</string>
     <string name="send_paymentmode_onchain_desc">Le transazioni on-chain sono generalmente più lente e adatte ai pagamenti di grandi importi.</string>

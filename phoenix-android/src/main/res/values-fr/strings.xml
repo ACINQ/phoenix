@@ -169,6 +169,7 @@
     <string name="send_offer_fetching">Récupération des détails du paiement…</string>
     <string name="send_offer_failure_title">Le paiement a échoué</string>
     <string name="send_offer_failure_timeout">Les détails pour ce paiement n\'ont pas pu être récupérés en un temps raisonnable.\n\nLe destinataire est possiblement hors-ligne, ou indisponible.</string>
+    <string name="send_offer_failure_invalid_response">Les détails pour ce paiement n\'ont pas pu être récupérés.\n\nLe destinataire a renvoyé une réponse invalide.</string>
 
     <string name="send_paymentmode_onchain">Payer sur chaîne</string>
     <string name="send_paymentmode_onchain_desc">Les transactions sur la chaîne Bitcoin sont généralement plus lentes et adaptées aux gros montants.</string>

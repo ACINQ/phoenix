@@ -13,6 +13,7 @@ struct SpendOnChainFunds: View {
 	
 	enum Source {
 		case expiredSwapIns
+		case rejectedSwapIns
 		case finalWallet
 	}
 	let source: Source
@@ -28,6 +29,7 @@ struct SpendOnChainFunds: View {
 	
 	@State var isSending: Bool = false
 	@State var sentTxId: Bitcoin_kmpTxId? = nil
+	@State var sendError: String? = nil
 	@State var showBlockchainExplorerOptions = false
 	
 	enum MaxNumberWidth: Preference {}
@@ -50,7 +52,7 @@ struct SpendOnChainFunds: View {
 		
 		let currentWallet: Lightning_kmpWalletState.WalletWithConfirmations
 		switch source {
-		case .expiredSwapIns:
+		case .expiredSwapIns, .rejectedSwapIns:
 			currentWallet = Biz.business.balanceManager.swapInWalletValue()
 		case .finalWallet:
 			currentWallet = Biz.business.peerManager.finalWalletValue()
@@ -88,7 +90,7 @@ struct SpendOnChainFunds: View {
 		.task {
 			let walletSequence: AnyAsyncSequence<Lightning_kmpWalletState.WalletWithConfirmations>
 			switch source {
-			case .expiredSwapIns:
+			case .expiredSwapIns, .rejectedSwapIns:
 				walletSequence = Biz.business.balanceManager.swapInWalletSequence()
 			case .finalWallet:
 				walletSequence = Biz.business.peerManager.finalWalletSequence()
@@ -110,6 +112,9 @@ struct SpendOnChainFunds: View {
 		case .expiredSwapIns:
 			section_info_expiredSwapIns()
 			
+		case .rejectedSwapIns:
+			section_info_rejectedSwapIns()
+			
 		case .finalWallet:
 			section_info_finalWallet()
 		}
@@ -124,6 +129,20 @@ struct SpendOnChainFunds: View {
 				Use this screen to spend all the deposits on your swap-in wallet that were not swapped \
 				in time and have now expired. This does not affect your existing Lightning channels, \
 				or the pending swap-ins.
+				"""
+			)
+			.fixedSize(horizontal: false, vertical: true) // text truncation bugs
+		}
+	}
+	
+	@ViewBuilder
+	func section_info_rejectedSwapIns() -> some View {
+		
+		Section {
+			Text(
+				"""
+				Use this screen to spend all the deposits on your swap-in wallet that cannot be \
+				swapped.
 				"""
 			)
 			.fixedSize(horizontal: false, vertical: true) // text truncation bugs
@@ -341,6 +360,13 @@ struct SpendOnChainFunds: View {
 					.disabled(btcAddressInputResult.isError || minerFeeTooHigh() || isSending)
 					.font(.title3.weight(.medium))
 				}
+				
+				if let sendError {
+					Text(sendError)
+						.font(.callout)
+						.foregroundColor(.appNegative)
+						.multilineTextAlignment(.center)
+				}
 					
 			} // </VStack>
 			.frame(maxWidth: .infinity)
@@ -355,6 +381,7 @@ struct SpendOnChainFunds: View {
 		
 		switch source {
 			case .expiredSwapIns : return String(localized: "Spend expired swap-ins")
+			case .rejectedSwapIns: return String(localized: "Spend rejected swap-ins")
 			case .finalWallet    : return String(localized: "Spend from final wallet")
 		}
 	}
@@ -364,6 +391,9 @@ struct SpendOnChainFunds: View {
 		switch source {
 		case .expiredSwapIns:
 			return wallet.readyForRefundBalance
+			
+		case .rejectedSwapIns:
+			return wallet.rejectedBalance
 			
 		case .finalWallet:
 			return wallet.anyConfirmedBalance
@@ -456,6 +486,7 @@ struct SpendOnChainFunds: View {
 		if minerFeeInfo != nil {
 			minerFeeInfo = nil
 		}
+		sendError = nil
 	}
 	
 	// --------------------------------------------------
@@ -486,6 +517,7 @@ struct SpendOnChainFunds: View {
 		let target: MinerFeeSheet.Target
 		switch source {
 			case .expiredSwapIns : target = .expiredSwapIn(btcAddress: btcAddr)
+			case .rejectedSwapIns: target = .rejectedSwapIn(btcAddress: btcAddr)
 			case .finalWallet    : target = .finalWallet(btcAddress: btcAddr)
 		}
 		
@@ -538,6 +570,9 @@ struct SpendOnChainFunds: View {
 		case .expiredSwapIns:
 			spendExpiredSwapInFunds()
 
+		case .rejectedSwapIns:
+			spendRejectedSwapInFunds()
+
 		case .finalWallet:
 			spendFinalWalletFunds()
 		}
@@ -574,6 +609,54 @@ struct SpendOnChainFunds: View {
 				sentTxId = txId
 			} catch {
 				log.error("electrumClient.broadcastTransaction: error: \(error)")
+			}
+			
+			isSending = false
+		} // </Task>
+	}
+	
+	func spendRejectedSwapInFunds() {
+		log.trace("spendRejectedSwapInFunds()")
+		
+		guard
+			let minerFeeInfo,
+			let unsignedTx = minerFeeInfo.transaction,
+			let scriptPubKey = minerFeeInfo.pubKeyScript,
+			let peer = Biz.business.peerManager.peerStateValue()
+		else {
+			return
+		}
+		
+		isSending = true
+		sendError = nil
+		let electrumClient = Biz.business.electrumWatcher.client
+		Task { @MainActor in
+			do {
+				// The server co-signs the transaction: we verify its signatures before signing.
+				let result = try await peer.spendRejectedSwapIns(scriptPubKey: scriptPubKey, feerate: minerFeeInfo.feerate)
+				if let success = result as? Lightning_kmpRejectedSwapInRefundResult.Success {
+					// Our wallet may have changed since the user reviewed the miner fee: they must review it again.
+					if success.tx.txid == unsignedTx.txid {
+						let txId = try await electrumClient.broadcastTransaction(tx: success.tx)
+						sentTxId = txId
+					} else {
+						log.warning("spendRejectedSwapIns: transaction doesn't match the reviewed transaction")
+						self.minerFeeInfo = nil
+						sendError = String(localized: "Your swap-in wallet has changed. Please prepare the transaction again.")
+					}
+				} else if result is Lightning_kmpRejectedSwapInRefundResult.FailureDisconnected {
+					sendError = String(localized: "Not connected. Wait for a stable connection and try again.")
+				} else if result is Lightning_kmpRejectedSwapInRefundResult.FailureTimeout {
+					sendError = String(localized: "The request timed out. Please try again.")
+				} else if let refused = result as? Lightning_kmpRejectedSwapInRefundResult.FailureRejectedByPeer {
+					sendError = String(localized: "The transaction could not be signed: \(refused.reason)")
+				} else {
+					log.error("spendRejectedSwapIns: \(result)")
+					sendError = String(localized: "Cannot create the refund transaction.")
+				}
+			} catch {
+				log.error("spendRejectedSwapIns: error: \(error)")
+				sendError = String(localized: "Cannot create the refund transaction.")
 			}
 			
 			isSending = false

@@ -176,6 +176,7 @@
     <string name="send_offer_fetching">Získávání podrobností o platbě…</string>
     <string name="send_offer_failure_title">Platba selhala</string>
     <string name="send_offer_failure_timeout">Nepodařilo se získat údaje o platbě v přiměřené době.\n\nPříjemce může být offline nebo nedostupný.</string>
+    <string name="send_offer_failure_invalid_response">Nepodařilo se získat údaje o platbě.\n\nPříjemce vrátil neplatnou odpověď.</string>
 
     <string name="send_paymentmode_onchain">Zaplatit on-chain</string>
     <string name="send_paymentmode_onchain_desc">On-chain transakce jsou obvykle pomalejší a nejvhodnější pro velké platby.</string>

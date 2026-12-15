@@ -275,6 +275,7 @@ fun translatePaymentError(paymentFailure: OutgoingPaymentFailure): String {
                     FinalFailure.RetryExhausted -> context.getString(R.string.outgoing_failuremessage_noroutefound)
                     FinalFailure.UnknownError -> context.getString(R.string.outgoing_failuremessage_unknown)
                     FinalFailure.WalletRestarted -> context.getString(R.string.outgoing_failuremessage_restarted)
+                    FinalFailure.InvoiceTooLarge -> context.getString(R.string.outgoing_failuremessage_invoice_too_large)
                 }
             }
         }

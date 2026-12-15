@@ -728,4 +728,5 @@
     <string name="pincode_error_confirm_do_not_match">¡El PIN no coincide!</string>
     <string name="pincode_error_write">Error al guardar el PIN</string>
 
+    <string name="send_offer_failure_invalid_response">No se pudieron obtener los detalles del pago.\n\nEl destinatario devolvió una respuesta no válida.</string>
 </resources>

@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import fr.acinq.lightning.MilliSatoshi
+import fr.acinq.lightning.payment.Bolt12InvoiceRequestFailure
 import fr.acinq.lightning.wire.OfferTypes
 import fr.acinq.phoenix.PhoenixBusiness
 import fr.acinq.phoenix.android.LocalBitcoinUnits
@@ -190,7 +191,13 @@ private fun SendOfferStateButton(
                 ErrorMessage(
                     header = stringResource(id = R.string.send_offer_failure_title),
                     details = when (state) {
-                        is OfferState.Complete.Failed.CouldNotGetInvoice -> stringResource(id = R.string.send_offer_failure_timeout)
+                        is OfferState.Complete.Failed.CouldNotGetInvoice -> when (state.reason) {
+                            is Bolt12InvoiceRequestFailure.NoResponse -> stringResource(id = R.string.send_offer_failure_timeout)
+                            is Bolt12InvoiceRequestFailure.ErrorFromRecipient,
+                            is Bolt12InvoiceRequestFailure.InvoiceMismatch,
+                            is Bolt12InvoiceRequestFailure.MalformedResponse -> stringResource(id = R.string.send_offer_failure_invalid_response)
+                            is Bolt12InvoiceRequestFailure.InvalidChain -> stringResource(id = R.string.send_error_invalid_chain)
+                        }
                         is OfferState.Complete.Failed.PaymentNotSent -> translatePaymentError(paymentFailure = state.reason)
                         is OfferState.Complete.Failed.Error -> state.throwable.message
                         is OfferState.Complete.Failed.PayerNoteTooLong -> "The message is too long (max. 64 chars)"

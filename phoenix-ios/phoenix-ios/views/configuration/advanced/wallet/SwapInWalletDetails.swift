@@ -12,6 +12,7 @@ struct SwapInWalletDetails: View {
 	
 	enum NavLinkTag: String {
 		case SpendExpiredSwapIns
+		case SpendRejectedSwapIns
 		case SwapInSigner
 	}
 	
@@ -136,6 +137,9 @@ struct SwapInWalletDetails: View {
 				section_unconfirmed()
 			}
 			section_confirmed()
+			if hasRejectedUtxos() {
+				section_rejected()
+			}
 			if hasTimedOutUtxos() {
 				section_timedOut()
 			}
@@ -393,6 +397,27 @@ struct SwapInWalletDetails: View {
 	}
 	
 	@ViewBuilder
+	func section_rejected() -> some View {
+		
+		Section {
+			
+			let (btcAmt, fiatAmt) = rejectedBalance()
+			navLink_plain(.SpendRejectedSwapIns) {
+				Text(verbatim: "\(btcAmt.string)") +
+				Text(verbatim: " ≈ \(fiatAmt.string)").foregroundColor(.secondary)
+			}
+			
+			Text("These funds cannot be swapped. Tap to spend.")
+				.font(.callout)
+				.foregroundColor(.secondary)
+			
+		} header: {
+			Text("Rejected")
+			
+		} // </Section>
+	}
+	
+	@ViewBuilder
 	func navLink_plain<Content>(
 		_ tag: NavLinkTag,
 		label: @escaping () -> Content
@@ -415,6 +440,7 @@ struct SwapInWalletDetails: View {
 		
 		switch tag {
 		case .SpendExpiredSwapIns: SpendOnChainFunds(source: .expiredSwapIns)
+		case .SpendRejectedSwapIns: SpendOnChainFunds(source: .rejectedSwapIns)
 		case .SwapInSigner: SwapInSignerView()
 		}
 	}
@@ -471,6 +497,11 @@ struct SwapInWalletDetails: View {
 		return !swapInWallet.lockedUntilRefund.isEmpty
 	}
 	
+	func hasRejectedUtxos() -> Bool {
+		
+		return !swapInWallet.rejected.isEmpty
+	}
+	
 	func hasCancelledUtxos() -> Bool {
 		
 		return !swapInWallet.readyForRefund.isEmpty
@@ -506,6 +537,12 @@ struct SwapInWalletDetails: View {
 	func cancelledBalance() -> (FormattedAmount, FormattedAmount) {
 		
 		let sats = swapInWallet.readyForRefundBalance
+		return formattedBalances(sats)
+	}
+	
+	func rejectedBalance() -> (FormattedAmount, FormattedAmount) {
+		
+		let sats = swapInWallet.rejectedBalance
 		return formattedBalances(sats)
 	}
 	

@@ -248,7 +248,18 @@ private fun OnChainBalance(
                                 )
                             }
 
-                            // 4) final wallet
+                            // 4) confirmed swaps that were rejected by our peer
+                            if (swapInBalance.rejected > 0.sat) {
+                                OnChainBalanceEntry(
+                                    label = stringResource(id = R.string.home_swapin_peer_rejected_title),
+                                    icon = R.drawable.ic_cross_circle,
+                                    amount = swapInBalance.rejected.toMilliSatoshi(),
+                                    description = { Text(text = stringResource(id = R.string.home_swapin_peer_rejected_desc), style = MaterialTheme.typography.subtitle2) },
+                                    onClick = onNavigateToSwapInWallet,
+                                )
+                            }
+
+                            // 5) final wallet
                             if (finalWalletBalance > 0.sat) {
                                 OnChainBalanceEntry(
                                     label = stringResource(id = R.string.home_final_title),
