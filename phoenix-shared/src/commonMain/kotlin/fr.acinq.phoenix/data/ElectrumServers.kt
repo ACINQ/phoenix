@@ -25,21 +25,21 @@ val mainnetElectrumServers = listOf(
 //                "2n62mHT9vfKhTGIoOXR989v6FA+EIYAklIL2ptX3vLqqvOnRjB122b9eT5ZpZhNi" +
 //                "uwIDAQAB"
 //    ),
-//    electrumServer(
-//        host = "tardis.bauerj.eu", publicKey =
-//                "MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAxLHijYCSNS9SDOgcMPo3" +
-//                "ldVzRTo3LYwozUOUI2P5P8ip7sLFmXPjLbRdzSaKi6YA1J56muie5MJgAimqPo8F" +
-//                "vclOGQrArpU/mQEHbWBZJyPQiftldILRLGAN5OpZnAilLtNuPOtbqbEn5KtX7hyz" +
-//                "K4Xq+RZd32PMpehVVpG9LZTL/QCB5m99iffUl5uR3BX36siOJIWpahPMizzJKdP0" +
-//                "RNZcAKrx5YdWStUYtfprjfBDKXQN6SB5tOVHxVLPpQz3+Iv1mab2nBbQxqiuPTyW" +
-//                "8KC1ZsaLfvnQdBgnWxSPcSuLmlc4hsjloC0oinUnH3j4MvqkaTrTsokUMF4ROHiX" +
-//                "ks9UcbvzdTXHh9c+8Ia/fVLLAIZitKrc9glFKI1hkjFRAQeGlc3m4TFcsT8ue8a6" +
-//                "C6btxW1XZ/BPhznpk9FdUtU0BjZKtwg12cuqSfBcqdFgIwN60jM5N16n1hQDrMHN" +
-//                "eZuW5DcVBIR4gq8eZUZ15460Ck4qufliWFD/M6G7rO+hLOIxu9MEe6r5CF1bGaNw" +
-//                "mNJhIZeg3JGN9fn1h7kX4VW5H+9v7YVpYGB/vGXCDEsOLjHlZVjgbtungBVJ1UML" +
-//                "uOixmccwKWZecT5jXCypj671lzOxF6edUbRsD2xXFjkG5RoifqyNY6zM08bNTyVo" +
-//                "BbQJhHwGCCFBV/e5RgVATIUCAwEAAQ=="
-//    ),
+    electrumServer(
+        host = "tardis.bauerj.eu", publicKey =
+                "MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAxLHijYCSNS9SDOgcMPo3" +
+                "ldVzRTo3LYwozUOUI2P5P8ip7sLFmXPjLbRdzSaKi6YA1J56muie5MJgAimqPo8F" +
+                "vclOGQrArpU/mQEHbWBZJyPQiftldILRLGAN5OpZnAilLtNuPOtbqbEn5KtX7hyz" +
+                "K4Xq+RZd32PMpehVVpG9LZTL/QCB5m99iffUl5uR3BX36siOJIWpahPMizzJKdP0" +
+                "RNZcAKrx5YdWStUYtfprjfBDKXQN6SB5tOVHxVLPpQz3+Iv1mab2nBbQxqiuPTyW" +
+                "8KC1ZsaLfvnQdBgnWxSPcSuLmlc4hsjloC0oinUnH3j4MvqkaTrTsokUMF4ROHiX" +
+                "ks9UcbvzdTXHh9c+8Ia/fVLLAIZitKrc9glFKI1hkjFRAQeGlc3m4TFcsT8ue8a6" +
+                "C6btxW1XZ/BPhznpk9FdUtU0BjZKtwg12cuqSfBcqdFgIwN60jM5N16n1hQDrMHN" +
+                "eZuW5DcVBIR4gq8eZUZ15460Ck4qufliWFD/M6G7rO+hLOIxu9MEe6r5CF1bGaNw" +
+                "mNJhIZeg3JGN9fn1h7kX4VW5H+9v7YVpYGB/vGXCDEsOLjHlZVjgbtungBVJ1UML" +
+                "uOixmccwKWZecT5jXCypj671lzOxF6edUbRsD2xXFjkG5RoifqyNY6zM08bNTyVo" +
+                "BbQJhHwGCCFBV/e5RgVATIUCAwEAAQ=="
+    ),
     electrumServer(
         host = "VPS.hsmiths.com", publicKey =
                 "MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAwaNR7gST8KEAwc7tGTZP" +
@@ -70,16 +70,16 @@ val mainnetElectrumServers = listOf(
 //                "MVN1HGHiBl5eU4xBhDUG0l/268Ulk2lcRSI0udRtu7jjQzhSnKQL6HUhCm7PCdXg" +
 //                "SqOSwa1yPuHtg/rNBXcqK8cCAwEAAQ=="
 //    ),
-    electrumServer(
-        host = "electrum.emzy.de", publicKey =
-                "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAufqDv0nJICJPoP86wOPY" +
-                "M/XIfFs6vmVrGEeBZmy9MmMNubulhnyE+sWuFhnIX+0uuFlJ18LJYFOIg0fAaFdN" +
-                "5xh4vagBNXP9dCcxfVfMGfv9xBQZfWhKrDjC4DCJ82n3K+Q4RqpK/yS9GIZIcqrG" +
-                "3rxELBZ8NHVPIXveW0PnagGeQ31NDdOAq9MBKiKRcmfKem5daUEo/xM4nTt+tOTx" +
-                "l5sHicdQSCePHXewMXzmkM/Vw1rMJZKeTwnLX44TsppEi47fXUFcduB2+A1xHQIg" +
-                "E9wa4Bqc2ZoUtKKBayeeU02C2SBFgVxtAWT6YESdcPP8u+pR7lADA7QZNUVNKMvM" +
-                "NwIDAQAB"
-    ),
+//    electrumServer(
+//        host = "electrum.emzy.de", publicKey =
+//                "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAufqDv0nJICJPoP86wOPY" +
+//                "M/XIfFs6vmVrGEeBZmy9MmMNubulhnyE+sWuFhnIX+0uuFlJ18LJYFOIg0fAaFdN" +
+//                "5xh4vagBNXP9dCcxfVfMGfv9xBQZfWhKrDjC4DCJ82n3K+Q4RqpK/yS9GIZIcqrG" +
+//                "3rxELBZ8NHVPIXveW0PnagGeQ31NDdOAq9MBKiKRcmfKem5daUEo/xM4nTt+tOTx" +
+//                "l5sHicdQSCePHXewMXzmkM/Vw1rMJZKeTwnLX44TsppEi47fXUFcduB2+A1xHQIg" +
+//                "E9wa4Bqc2ZoUtKKBayeeU02C2SBFgVxtAWT6YESdcPP8u+pR7lADA7QZNUVNKMvM" +
+//                "NwIDAQAB"
+//    ),
     electrumServer(
         host = "ecdsa.net", port = 110, publicKey =
             "MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAu1H7Mbtz/YJKdmCaKeaK" +
@@ -95,9 +95,10 @@ val mainnetElectrumServers = listOf(
             "By3WGCPnSVAnq3vVJyvABfcJQuhXoQ+nF48e3XbfQ1Gnj1Gy6ZB7ikTMOU1KTYzL" +
             "A8FCjlZR1zNWRA+jHppqMcsCAwEAAQ=="
     ),
-//    electrumServer(host = "electrum.hodlister.co"), too slow
-//    electrumServer(host = "electrum3.hodlister.co"), too slow
-//    electrumServer(host = "electrum5.hodlister.co"), too slow
+    electrumServer(host = "electrum.hodlister.co"),
+    electrumServer(host = "electrum3.hodlister.co"),
+//    electrumServer(host = "electrum5.hodlister.co"),
+    electrumServer(host = "electrum.jhoenicke.de"),
     electrumServer(
         host = "fortress.qtornado.com", publicKey =
                 "MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAy7xI+hVU3rUSAyMMX8OI" +
@@ -114,7 +115,6 @@ val mainnetElectrumServers = listOf(
                 "Gcc9FdI7SUP85+RR9XnyL9cCAwEAAQ=="
     ),
     electrumServer(host = "electrum.blockstream.info"),
-    electrumServer(host = "blockstream.info", port = 700),
     electrumServer(host = "alviss.coinjoined.com",
         publicKey = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAr8Bmk8+FLFdI9IF+6jZW" +
                 "pQ2He/8XuWvHgkI7gBylsLtprca+mRvs2ejZef/s6daffy70faQM4ub6NZx+Mg53" +
@@ -152,23 +152,17 @@ val mainnetElectrumServers = listOf(
                 "5SD0NEC2qR+YUPqWS/vg0uccjoIrGJXMW2r2d/9jVATMTlx50djlhy+dF6j3iTRj" +
                 "ti/pZHDJmeLcTw8JSKxvtPpds6dd0uWnFGI4BkzlYpIOTsjqKhWlHLDzrSGlWr5e" +
                 "Z2JEj+rj0OqRAdpjDjWsNqECAwEAAQ=="),
-    electrumServer(host = "electrum.bitaroo.net", publicKey = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsvNavM/O2kDINV+iADAc" +
-            "Y6HVFmxtr7yQlXKjET/a7Lor/Ih5LQ2Xp/2AUADqBtmxFJwBkkq2uYtmCdzRDwce" +
-            "n37b4jMxaiE7hgnDfs5HvYavuDPIL/n00cFqy6+50yAt2xc53bNQFRRouT1lF0/E" +
-            "rftC8wYQS3XXfZeNDQCrXhpJHHm356NDC2VtFnZJPDiZOl5BZr2WTUvRRkaV0Hrs" +
-            "XUs1vF8xNJPmbtzd4tak4xqVUPpQbXDVEyM6QsJA8cDVZ3bsRS9uN8yzHMBX3cps" +
-            "MrM+59dxPzh7JIdEdEJM8RsePqCT7fJB3RO5CyaqqdbI8HaoHbSK2flF68Tq2x16" +
-            "RwIDAQAB"),
+//    electrumServer(
+//        host = "electrum.bitaroo.net",
+//        publicKey = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsvNavM/O2kDINV+iADAc" +
+//            "Y6HVFmxtr7yQlXKjET/a7Lor/Ih5LQ2Xp/2AUADqBtmxFJwBkkq2uYtmCdzRDwce" +
+//            "n37b4jMxaiE7hgnDfs5HvYavuDPIL/n00cFqy6+50yAt2xc53bNQFRRouT1lF0/E" +
+//            "rftC8wYQS3XXfZeNDQCrXhpJHHm356NDC2VtFnZJPDiZOl5BZr2WTUvRRkaV0Hrs" +
+//            "XUs1vF8xNJPmbtzd4tak4xqVUPpQbXDVEyM6QsJA8cDVZ3bsRS9uN8yzHMBX3cps" +
+//            "MrM+59dxPzh7JIdEdEJM8RsePqCT7fJB3RO5CyaqqdbI8HaoHbSK2flF68Tq2x16" +
+//            "RwIDAQAB"),
     electrumServer(host = "electrum.diynodes.com", port = 50022),
     electrumServer(host = "fulcrum.grey.pw", port = 51002),
-    electrumServer(host = "fulcrum.sethforprivacy.com", port = 50002,
-        publicKey = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyHfrzqvuz0nrDCFfVRMx" +
-            "E8XXG8a5rSyTqZx/rA3OmqFv4IAP8/j+CzWvgXyvuzjN0eloPouXqQGjXpBacspc" +
-            "wZ35coJhGOHwHJVeGL94tE8ELwP0GhiPX3/HOyPy5YjCo7c1HzN7YFc0Epf32kfp" +
-            "x8G/eMP9m321VYG9LaErk/aNikrfSRAmA+8rGetGRXoft2yU7I4WS7q6SdhW1Dvh" +
-            "xhgF4PviVW8JT9eEBoedyjybNjhiTx+/AaBuYagtnUiHK+Mm3GjfMv8iqvxgLxef" +
-            "LMlLJ0H5y3mByO1xFGXGHKckT9G/yu9nSiYe+SmXI+T6BpAlvXwKfb1suZLT3gXv" +
-            "vwIDAQAB"),
 )
 
 val testnetElectrumServers = listOf(
@@ -187,7 +181,7 @@ val testnetElectrumServers = listOf(
                 "uifT9db6tDML1PTKpbHkW+f3w9PdhSmsNUUXrgNmQ0MoBhxV7U2Qcug3jX3xaf1P" +
                 "gwWDg3nZZizhuvBceY0IYLECAwEAAQ=="
     ),
-    electrumServer(host = "blockstream.info", port = 993),
+    electrumServer(host = "electrum.blockstream.info", port = 60002),
     electrumServer(
         host = "testnet.aranguren.org", port = 51002, publicKey =
                 "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA+RL/AH7wn08YKlRCswER" +
