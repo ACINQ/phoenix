@@ -36,8 +36,9 @@ class LnurlAuthTest {
         // https://github.com/fiatjaf/lnurl-rfc/blob/luds/05.md
         val domain = "site.com"
         val hashingKey = "0x7d417a6a5e9a6a4a879aeaba11a11838764c8fa2b959c242d43dea682b3e409b01"
-        val expectedPath = "m/138'/3751473387/2829804099/4228872783/4134047485"
-        assertEquals(KeyPath(expectedPath), LnurlAuth.getDerivationPathForDomain(domain, Hex.decode(hashingKey)))
+        val path = LnurlAuth.getDerivationPathForDomain(domain, Hex.decode(hashingKey))
+        val expectedPath = KeyPath(listOf(DeterministicWallet.hardened(138), 3751473387L, 2829804099L, 4228872783L, 4134047485L))
+        assertEquals(expected = expectedPath, actual = path)
     }
 
     @Test
