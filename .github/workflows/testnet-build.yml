@@ -73,19 +73,3 @@ jobs:
         TESTNET_STORE_PASS: ${{secrets.TESTNET_STORE_PASS}}
         TESTNET_ALIAS: ${{secrets.TESTNET_ALIAS}}
         TESTNET_KEY_PASS: ${{secrets.TESTNET_KEY_PASS}}
-
-      # 5 - upload apk
-
-    - name: Upload apk as artifact for this action
-      uses: actions/upload-artifact@v4
-      with:
-        name: phoenix-testnet
-        path: upload/phoenix-testnet-latest.apk
-
-    - name: Upload to acinq.co
-      run: |
-        aws s3 cp ./upload/phoenix-testnet-latest.apk s3://acinq.co/pub/phoenix/
-      env:
-        AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-        AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-        AWS_DEFAULT_REGION: 'eu-west-1'
