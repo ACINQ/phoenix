@@ -98,6 +98,8 @@
 
     <string name="home_swapin_expired_title">Đã hết hạn</string>
     <string name="home_swapin_expired_desc">Không thể hoán đổi sang Lightning nữa, sau 4 tháng chờ đợi. Những quỹ này phải được chi tiêu thủ công.</string>
+    <string name="home_swapin_peer_rejected_title">Bị từ chối</string>
+    <string name="home_swapin_peer_rejected_desc">Không thể hoán đổi. Những quỹ này có thể được chi tiêu ngay.</string>
 
     <string name="home_final_title">Ví cuối cùng</string>
     <string name="home_final_desc">Những quỹ này đến từ các kênh Lightning đã đóng. Chúng phải được chi tiêu thủ công.</string>
@@ -350,6 +352,8 @@
 
     <string name="walletinfo_onchain_swapin_refund_title">Vốn bị hủy</string>
     <string name="walletinfo_onchain_swapin_refund_description">Những khoản tiền này đã không được swap kịp thời. Nhấn để chi tiêu số tiền này.</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_title">Vốn bị từ chối</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_description">Những khoản tiền này không thể được swap. Nhấn để chi tiêu số tiền này.</string>
 
     <string name="walletinfo_onchain_final_about">Ví cuối cùng là nơi tiền vốn sẽ được gửi tới, khi kênh Lightning của bạn bị đóng hoặc gặp sự cố. Bình thường ví này sẽ luôn trống.</string>
 
@@ -493,6 +497,13 @@
     <string name="swapinrefund_failed_address">Địa chỉ này không hợp lệ.</string>
     <string name="swapinrefund_failed_cannot_create">Không thể tạo giao dịch hoàn tiền. Hãy thử lại.</string>
     <string name="swapinrefund_success">Giao dịch đã được công bố.</string>
+    <string name="swapinrefund_peer_rejected_title">Chi tiêu các khoản hoán đổi bị từ chối</string>
+    <string name="swapinrefund_peer_rejected_none_available_label">Không có giao dịch hoán đổi nào bị từ chối.</string>
+    <string name="swapinrefund_peer_rejected_instructions_1">Sử dụng màn hình này để chi tiêu toàn bộ các khoản tiền gửi trong ví swap-in không thể hoán đổi.</string>
+    <string name="swapinrefund_peer_rejected_failed_peer">Không thể ký giao dịch: %1$s</string>
+    <string name="swapinrefund_peer_rejected_failed_disconnected">Không có kết nối. Hãy chờ kết nối ổn định rồi thử lại.</string>
+    <string name="swapinrefund_peer_rejected_failed_timeout">Yêu cầu đã hết thời gian chờ. Vui lòng thử lại.</string>
+    <string name="swapinrefund_peer_rejected_failed_wallet_changed">Ví swap-in của bạn đã thay đổi. Vui lòng ước tính lại phí.</string>
     <string name="swapinrefund_success_details">Bạn có thể tìm thấy giao dịch chi tiêu số tiền bên dưới. Nó sẽ không xuất hiện trong lịch sử thanh toán của bạn, vì vậy hãy tạo bản sao ID của nó ngay bây giờ nếu cần.</string>
 
     <!-- Final wallet refund -->

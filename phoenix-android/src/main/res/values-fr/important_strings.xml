@@ -91,6 +91,8 @@
 
     <string name="home_swapin_expired_title">Expiré</string>
     <string name="home_swapin_expired_desc">Ne peuvent plus être swappés sur Lightning, après 4 mois d\'attente. Ces fonds doivent être dépensés manuellement.</string>
+    <string name="home_swapin_peer_rejected_title">Rejeté</string>
+    <string name="home_swapin_peer_rejected_desc">Ne peuvent pas être swappés sur Lightning. Ces fonds peuvent être dépensés immédiatement.</string>
 
     <string name="home_final_title">Wallet final</string>
     <string name="home_final_desc">Ces fonds proviennent de canaux Lightning fermés. Ils doivent être dépensés manuellement.</string>
@@ -343,6 +345,8 @@
 
     <string name="walletinfo_onchain_swapin_refund_title">Annulés</string>
     <string name="walletinfo_onchain_swapin_refund_description">Ces fonds n\'ont pas été swappés à temps. Cliquez ici pour dépenser ces fonds.</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_title">Rejetés</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_description">Ces fonds ne peuvent pas être swappés. Cliquez ici pour dépenser ces fonds.</string>
 
     <string name="walletinfo_onchain_final_about">Un wallet on-chain dérivé de votre clé.\n\nLe wallet final est par défaut là où les fonds seront envoyés lorsqu\'un canal de paiement ferme.</string>
 
@@ -486,6 +490,13 @@
     <string name="swapinrefund_failed_address">L\'adresse n\'est pas valide.</string>
     <string name="swapinrefund_failed_cannot_create">Impossible de créer la transaction de recouvrement. Veuillez réessayer.</string>
     <string name="swapinrefund_success">Transaction publiée.</string>
+    <string name="swapinrefund_peer_rejected_title">Dépenser les swap-ins rejetés</string>
+    <string name="swapinrefund_peer_rejected_none_available_label">Aucun swap-in rejeté.</string>
+    <string name="swapinrefund_peer_rejected_instructions_1">Utilisez cet écran pour dépenser tous les dépôts du portefeuille de swap-in qui ne peuvent pas être swappés.</string>
+    <string name="swapinrefund_peer_rejected_failed_peer">La transaction n\'a pas pu être signée : %1$s</string>
+    <string name="swapinrefund_peer_rejected_failed_disconnected">Non connecté. Attendez d\'avoir une connexion stable et réessayez.</string>
+    <string name="swapinrefund_peer_rejected_failed_timeout">La requête a expiré. Veuillez réessayer.</string>
+    <string name="swapinrefund_peer_rejected_failed_wallet_changed">Votre portefeuille de swap-in a changé. Veuillez estimer à nouveau les frais.</string>
     <string name="swapinrefund_success_details">Vous pouvez trouver la transaction ci-dessous. Elle n\'apparaîtra pas dans votre historique de paiements, donc faites en copie maintenant si besoin.</string>
 
     <!-- Final wallet refund -->

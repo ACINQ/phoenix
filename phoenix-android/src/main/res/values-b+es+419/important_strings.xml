@@ -88,6 +88,8 @@
 
     <string name="home_swapin_expired_title">Vencido</string>
     <string name="home_swapin_expired_desc">Ya no se pueden intercambiar, después de 4 meses de espera. Estos fondos deben gastarse manualmente.</string>
+    <string name="home_swapin_peer_rejected_title">Rechazado</string>
+    <string name="home_swapin_peer_rejected_desc">No se pueden intercambiar. Estos fondos se pueden gastar de inmediato.</string>
 
     <string name="home_final_title">Billetera final</string>
     <string name="home_final_desc">Estos fondos provienen de canales Lightning cerrados. Deben gastarse manualmente.</string>
@@ -341,6 +343,8 @@
 
     <string name="walletinfo_onchain_swapin_refund_title">Fondos cancelados</string>
     <string name="walletinfo_onchain_swapin_refund_description">Estos fondos no se intercambiaron a tiempo. Toque para gastar estos fondos.</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_title">Fondos rechazados</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_description">Estos fondos no se pueden intercambiar. Toque para gastar estos fondos.</string>
 
     <string name="walletinfo_onchain_final_about">Una billetera en la cadena derivada de tu semilla.\n\nLa billetera final es adonde se envían los fondos de forma predeterminada cuando se cierren tus canales de Lightning.</string>
 
@@ -474,6 +478,13 @@
     <string name="swapinrefund_failed_address">Dirección no válida.</string>
     <string name="swapinrefund_failed_cannot_create">No se ha podido crear la transacción de cobro. Por favor, inténtelo de nuevo.</string>
     <string name="swapinrefund_success">Transacción publicada.</string>
+    <string name="swapinrefund_peer_rejected_title">Gastar los swap-ins rechazados</string>
+    <string name="swapinrefund_peer_rejected_none_available_label">No hay swap-in rechazado.</string>
+    <string name="swapinrefund_peer_rejected_instructions_1">Utilice esta pantalla para gastar todos los depósitos de la billetera swap-in que no se pueden intercambiar.</string>
+    <string name="swapinrefund_peer_rejected_failed_peer">No se pudo firmar la transacción: %1$s</string>
+    <string name="swapinrefund_peer_rejected_failed_disconnected">Sin conexión. Espere a tener una conexión estable e inténtelo de nuevo.</string>
+    <string name="swapinrefund_peer_rejected_failed_timeout">La solicitud ha caducado. Inténtelo de nuevo.</string>
+    <string name="swapinrefund_peer_rejected_failed_wallet_changed">Su billetera swap-in ha cambiado. Vuelva a estimar las tasas.</string>
     <string name="swapinrefund_success_details">Puede encontrar la transacción a continuación. No aparecerá en su historial de pagos, así que haga una copia ahora si lo necesita.</string>
 
     <!-- Final wallet refund -->

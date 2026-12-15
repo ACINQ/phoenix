@@ -95,6 +95,8 @@
 
     <string name="home_swapin_expired_title">Scaduto</string>
     <string name="home_swapin_expired_desc">Non possono più essere scambiati, dopo 4 mesi di attesa. Questi fondi devono essere spesi manualmente.</string>
+    <string name="home_swapin_peer_rejected_title">Rifiutato</string>
+    <string name="home_swapin_peer_rejected_desc">Non possono essere scambiati. Questi fondi possono essere spesi subito.</string>
 
     <string name="home_final_title">Wallet finale</string>
     <string name="home_final_desc">Questi fondi provengono da canali Lightning chiusi. Devono essere spesi manualmente.</string>
@@ -346,6 +348,8 @@
 
     <string name="walletinfo_onchain_swapin_refund_title">Fondi annullati</string>
     <string name="walletinfo_onchain_swapin_refund_description">Questi fondi non sono stati scambiati in tempo. Tocchi per spendere.</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_title">Fondi rifiutati</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_description">Questi fondi non possono essere scambiati. Tocchi per spendere.</string>
 
     <string name="walletinfo_onchain_final_about">Il wallet finale è dove i fondi vengono inviati quando i canali Lightning vengono chiusi o in caso di problemi. Di solito dovrebbe essere vuoto.</string>
 
@@ -488,6 +492,13 @@
     <string name="swapinrefund_failed_address">Questo indirizzo non è valido.</string>
     <string name="swapinrefund_failed_cannot_create">Impossibile creare la transazione di rimborso.</string>
     <string name="swapinrefund_success">Transazione pubblicata.</string>
+    <string name="swapinrefund_peer_rejected_title">Spendi swap-in rifiutati</string>
+    <string name="swapinrefund_peer_rejected_none_available_label">Nessuno swap-in rifiutato.</string>
+    <string name="swapinrefund_peer_rejected_instructions_1">Usi questa schermata per spendere tutti i depositi del wallet swap-in che non possono essere scambiati.</string>
+    <string name="swapinrefund_peer_rejected_failed_peer">Impossibile firmare la transazione: %1$s</string>
+    <string name="swapinrefund_peer_rejected_failed_disconnected">Non connesso. Attenda una connessione stabile e riprovi.</string>
+    <string name="swapinrefund_peer_rejected_failed_timeout">La richiesta è scaduta. Riprovi.</string>
+    <string name="swapinrefund_peer_rejected_failed_wallet_changed">Il suo wallet swap-in è cambiato. Stimi di nuovo le commissioni.</string>
     <string name="swapinrefund_success_details">Può trovare la transazione qui sotto. Non apparirà nella cronologia pagamenti, quindi ne copi l\'ID ora se necessario.</string>
 
     <!-- Final wallet refund -->
