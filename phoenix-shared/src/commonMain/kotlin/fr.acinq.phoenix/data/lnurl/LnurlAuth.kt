@@ -122,12 +122,12 @@ data class LnurlAuth(
                 blockSize = 64
             )
             require(fullHash.size >= 16) { "domain hash must be at least 16 bytes" }
-            val path1 = fullHash.sliceArray(IntRange(0, 3)).let { Pack.int32BE(it, 0) }.toUInt()
-            val path2 = fullHash.sliceArray(IntRange(4, 7)).let { Pack.int32BE(it, 0) }.toUInt()
-            val path3 = fullHash.sliceArray(IntRange(8, 11)).let { Pack.int32BE(it, 0) }.toUInt()
-            val path4 = fullHash.sliceArray(IntRange(12, 15)).let { Pack.int32BE(it, 0) }.toUInt()
+            val path1 = fullHash.sliceArray(IntRange(0, 3)).let { Pack.int32BE(it, 0) }.toUInt().toLong()
+            val path2 = fullHash.sliceArray(IntRange(4, 7)).let { Pack.int32BE(it, 0) }.toUInt().toLong()
+            val path3 = fullHash.sliceArray(IntRange(8, 11)).let { Pack.int32BE(it, 0) }.toUInt().toLong()
+            val path4 = fullHash.sliceArray(IntRange(12, 15)).let { Pack.int32BE(it, 0) }.toUInt().toLong()
 
-            return KeyPath("m/138'/$path1/$path2/$path3/$path4")
+            return KeyPath(listOf<Long>(DeterministicWallet.hardened(138), path1, path2, path3, path4))
         }
     }
 

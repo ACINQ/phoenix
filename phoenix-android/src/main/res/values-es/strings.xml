@@ -19,4 +19,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
 
+    <string name="send_offer_failure_invalid_response">No se pudieron obtener los detalles del pago.\n\nEl destinatario devolvió una respuesta no válida.</string>
 </resources>

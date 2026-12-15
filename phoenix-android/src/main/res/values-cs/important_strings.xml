@@ -95,6 +95,8 @@
 
     <string name="home_swapin_expired_title">Platnost vypršela</string>
     <string name="home_swapin_expired_desc">Po 4 měsících čekání není možné prostředky přehodit na Lightning. Tyto prostředky je nutné utratit ručně.</string>
+    <string name="home_swapin_peer_rejected_title">Odmítnuto</string>
+    <string name="home_swapin_peer_rejected_desc">Prostředky není možné přehodit na Lightning. Tyto prostředky lze utratit okamžitě.</string>
 
     <string name="home_final_title">Konečná peněženka</string>
     <string name="home_final_desc">Tyto prostředky pocházejí z uzavřených kanálů Lightning. Musí být utraceny ručně.</string>
@@ -346,6 +348,8 @@
 
     <string name="walletinfo_onchain_swapin_refund_title">Zrušené prostředky</string>
     <string name="walletinfo_onchain_swapin_refund_description">Tyto prostředky nebyly převedeny včas. Klepnutím na tlačítko tyto prostředky utratíte.</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_title">Odmítnuté prostředky</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_description">Tyto prostředky nelze převést. Klepnutím je utratíte.</string>
 
     <string name="walletinfo_onchain_final_about">On-chain peněženka odvozená od vašeho seedu.\n\nKonečná peněženka je místo, kam se ve výchozím nastavení posílají prostředky, když jsou vaše Lightning kanály uzavřeny (obvykle je prázdná).</string>
 
@@ -458,6 +462,7 @@
     <string name="outgoing_failuremessage_noroutefound">Příjemce není dosažitelný nebo nemá dostatečnou příchozí likviditu.</string>
     <string name="outgoing_failuremessage_unknown">Došlo k neznámé chybě a platba se nezdařila.</string>
     <string name="outgoing_failuremessage_restarted">Peněženka byla restartována během zpracování platby.</string>
+    <string name="outgoing_failuremessage_invoice_toolarge">Tato faktura je příliš velká a nelze ji zpracovat.</string>
 
     <!-- low feerate disclaimer -->
 
@@ -487,6 +492,13 @@
     <string name="swapinrefund_failed_address">Neplatná adresa.</string>
     <string name="swapinrefund_failed_cannot_create">Nepodařilo se vytvořit refund transakci. Zkuste to prosím znovu.</string>
     <string name="swapinrefund_success">Transakce odeslána.</string>
+    <string name="swapinrefund_peer_rejected_title">Utratit odmítnuté swap-ins</string>
+    <string name="swapinrefund_peer_rejected_none_available_label">Žádné odmítnuté swap-ins.</string>
+    <string name="swapinrefund_peer_rejected_instructions_1">Tato obrazovka slouží k utracení všech vkladů ve swap-in peněžence, které nelze převést na Lightning.</string>
+    <string name="swapinrefund_peer_rejected_failed_peer">Transakci se nepodařilo podepsat: %1$s</string>
+    <string name="swapinrefund_peer_rejected_failed_disconnected">Nepřipojeno. Počkejte na stabilní připojení a zkuste to znovu.</string>
+    <string name="swapinrefund_peer_rejected_failed_timeout">Vypršel časový limit požadavku. Zkuste to prosím znovu.</string>
+    <string name="swapinrefund_peer_rejected_failed_wallet_changed">Vaše swap-in peněženka se změnila. Odhadněte prosím poplatky znovu.</string>
     <string name="swapinrefund_success_details">Transakci naleznete níže. Nebude se zobrazovat v historii plateb, proto si nyní v případě potřeby zkopírujte její ID.</string>
 
     <!-- Final wallet refund -->

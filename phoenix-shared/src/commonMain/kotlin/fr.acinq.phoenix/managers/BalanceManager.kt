@@ -67,7 +67,8 @@ class BalanceManager(
                 },
                 unconfirmed = wallet.unconfirmed.balance,
                 locked = wallet.lockedUntilRefund.balance,
-                readyForRefund = wallet.readyForRefund.balance
+                readyForRefund = wallet.readyForRefund.balance,
+                rejected = wallet.rejected.balance,
             )
         }
     }
@@ -83,6 +84,7 @@ class BalanceManager(
  * @param unconfirmed balance that is not confirmed yet.
  * @param locked balance that cannot be swapped anymore, but cannot be spent yet either.
  * @param readyForRefund balance that cannot be swapped anymore, but can be spent unilaterally.
+ * @param rejected balance that our peer rejected, which can be cooperatively refunded right away.
  */
 data class WalletBalance(
     val deeplyConfirmed: Satoshi,
@@ -91,10 +93,11 @@ data class WalletBalance(
     val locked: Satoshi,
     val readyForRefund: Satoshi,
     val unconfirmed: Satoshi,
+    val rejected: Satoshi,
 ) {
-    val total get() = readyForRefund + locked + deeplyConfirmed + weaklyConfirmed + unconfirmed
+    val total get() = readyForRefund + locked + deeplyConfirmed + weaklyConfirmed + unconfirmed + rejected
 
     companion object {
-        fun empty() = WalletBalance(0.sat, 0.sat, null, 0.sat, 0.sat, 0.sat)
+        fun empty() = WalletBalance(0.sat, 0.sat, null, 0.sat, 0.sat, 0.sat, 0.sat)
     }
 }

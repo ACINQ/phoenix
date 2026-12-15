@@ -271,6 +271,9 @@ fun FinalFailure.asRetryExhausted (): FinalFailure.RetryExhausted? =
 fun FinalFailure.asWalletRestarted (): FinalFailure.WalletRestarted? =
     (this as? FinalFailure.WalletRestarted)
 
+fun FinalFailure.asInvoiceTooLarge (): FinalFailure.InvoiceTooLarge? =
+    (this as? FinalFailure.InvoiceTooLarge)
+
 fun FinalFailure.asUnknownError (): FinalFailure.UnknownError? =
     (this as? FinalFailure.UnknownError)
 

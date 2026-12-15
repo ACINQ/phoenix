@@ -20,9 +20,8 @@ android {
     defaultConfig {
         applicationId = "fr.acinq.phoenix.mainnet"
         minSdk = 26
-        targetSdk = 36
-        versionCode = 120
-        versionName = "2.8.4"
+        versionCode = 121
+        versionName = gitCommitHash()
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -36,6 +35,7 @@ android {
             resValue("string", "CHAIN", chain)
             buildConfigField("String", "CHAIN", chain)
             isMinifyEnabled = true
+            isShrinkResources = true
             isDebuggable = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -63,8 +63,6 @@ android {
 
     buildFeatures {
         compose = true
-        viewBinding = true
-        dataBinding = true
         buildConfig = true
     }
 
@@ -107,7 +105,6 @@ dependencies {
     implementation("androidx.compose.ui:ui:${libs.versions.androidx.compose.common.get()}")
     implementation("androidx.compose.ui:ui-tooling:${libs.versions.androidx.compose.common.get()}")
     implementation("androidx.compose.ui:ui-util:${libs.versions.androidx.compose.common.get()}")
-    implementation("androidx.compose.ui:ui-viewbinding:${libs.versions.androidx.compose.common.get()}")
     implementation("androidx.compose.foundation:foundation:${libs.versions.androidx.compose.common.get()}")
     implementation("androidx.compose.foundation:foundation-layout:${libs.versions.androidx.compose.common.get()}")
     implementation("androidx.compose.runtime:runtime-livedata:${libs.versions.androidx.compose.common.get()}")

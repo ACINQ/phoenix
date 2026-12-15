@@ -44,12 +44,12 @@ import fr.acinq.lightning.MilliSatoshi
 import fr.acinq.phoenix.PhoenixBusiness
 import fr.acinq.phoenix.android.R
 import fr.acinq.phoenix.android.components.inputs.AmountInput
-import fr.acinq.phoenix.android.components.buttons.Button
 import fr.acinq.phoenix.android.components.layouts.Card
 import fr.acinq.phoenix.android.components.layouts.DefaultScreenHeader
 import fr.acinq.phoenix.android.components.layouts.DefaultScreenLayout
 import fr.acinq.phoenix.android.components.buttons.FilledButton
 import fr.acinq.phoenix.android.components.ProgressView
+import fr.acinq.phoenix.android.components.UnsignedTxDetails
 import fr.acinq.phoenix.android.components.inputs.TextInput
 import fr.acinq.phoenix.android.components.feedback.ErrorMessage
 import fr.acinq.phoenix.android.utils.copyToClipboard
@@ -207,6 +207,8 @@ fun SpendFromChannelAddress(
                                         is SpendChannelAddressResult.Failure.UnhandledChannelState -> stringResource(R.string.spendchanneladdress_error_channel_state, details.state)
                                         is SpendChannelAddressResult.Failure.MissingChannelState -> stringResource(R.string.spendchanneladdress_error_no_channel_matching)
                                         is SpendChannelAddressResult.Failure.SigningFailure -> stringResource(R.string.spendchanneladdress_error_sig_failed)
+                                        is SpendChannelAddressResult.Failure.SpendsChannelFundingOutpoint -> stringResource(R.string.spendchanneladdress_error_spends_funding)
+                                        is SpendChannelAddressResult.Failure.LocalChannelsNotLoaded -> stringResource(R.string.spendchanneladdress_error_channels_not_loaded)
                                     }
                                 }
                             },
@@ -245,10 +247,11 @@ fun SpendFromChannelAddress(
                         SigLabelValue(label = stringResource(id = R.string.spendchanneladdress_success_signature), value = state.partialSignature)
                         SigLabelValue(label = stringResource(id = R.string.spendchanneladdress_success_nonce), value = state.localNonce)
                         Spacer(modifier = Modifier.height(16.dp))
-                        Button(
+                        FilledButton(
                             text = stringResource(id = R.string.btn_copy),
                             icon = R.drawable.ic_copy,
                             modifier = Modifier.fillMaxWidth(),
+                            shape = RectangleShape,
                             onClick = {
                                 copyToClipboard(
                                     context = context,
@@ -262,6 +265,7 @@ fun SpendFromChannelAddress(
                             }
                         )
                     }
+                    UnsignedTxDetails(business = business, rawTx = unsignedTx)
                 }
             }
         }

@@ -42,8 +42,22 @@ open class CsvWriter {
         return content
     }
 
+    /**
+     * Spreadsheet applications interpret a cell starting with `=`, `+`, `-`, `@`, tab or carriage return as a formula.
+     * Use this on free-text fields that may be chosen by a third party (descriptions, destinations...), but not on
+     * numeric fields: those can legitimately start with `-`.
+     * A leading single quote makes spreadsheets display the cell as text.
+     */
+    protected fun neutralizeFormula(str: String): String {
+        return if (str.isNotEmpty() && str.first() in FORMULA_PREFIXES) "'$str" else str
+    }
+
+    private companion object {
+        val FORMULA_PREFIXES = setOf('=', '+', '-', '@', '\t', '\r')
+    }
+
     private fun processField(str: String): String {
-        return str.findAnyOf(listOf(",", "\"", "\n"))?.let {
+        return str.findAnyOf(listOf(",", "\"", "\n", "\r"))?.let {
             // - field must be enclosed in double-quotes
             // - a double-quote appearing inside the field must be
             //   escaped by preceding it with another double quote

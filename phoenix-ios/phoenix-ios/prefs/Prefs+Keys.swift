@@ -13,7 +13,6 @@ enum PrefsKey: CaseIterable {
 	case recentPaymentsConfig
 	case swapInAddressIndex
 	case hasUpgradedSeedCloudBackups
-	case serverMessageReadIndex
 	case allowOverpayment
 	case doNotShowChannelImpactWarning
 	case watchTower_lastAttemptDate
@@ -49,7 +48,6 @@ enum PrefsKey: CaseIterable {
 		case .recentPaymentsConfig          : return "recentPaymentsConfig"
 		case .swapInAddressIndex            : return "swapInAddressIndex"
 		case .hasUpgradedSeedCloudBackups   : return "hasUpgradedSeedCloudBackups_v2"
-		case .serverMessageReadIndex        : return "serverMessageReadIndex"
 		case .allowOverpayment              : return "allowOverpayment"
 		case .doNotShowChannelImpactWarning : return "doNotShowChannelImpactWarning"
 		case .watchTower_lastAttemptDate    : return "watchTower_lastAttemptDate"
@@ -89,7 +87,6 @@ enum PrefsKey: CaseIterable {
 		case .recentPaymentsConfig          : return .wallet
 		case .swapInAddressIndex            : return .wallet
 		case .hasUpgradedSeedCloudBackups   : return .wallet
-		case .serverMessageReadIndex        : return .wallet
 		case .allowOverpayment              : return .wallet
 		case .doNotShowChannelImpactWarning : return .wallet
 		case .watchTower_lastAttemptDate    : return .wallet
@@ -142,4 +139,5 @@ enum PrefsKeyDeprecated: String {
 	case maxFees
 	case hasUpgradedSeedCloudBackups_v1 = "hasUpgradedSeedCloudBackups"
 	case hasDownloadedContacts_v1 = "hasDownloadedContacts"
+	case serverMessageReadIndex
 }

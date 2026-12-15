@@ -119,28 +119,6 @@ class Prefs_Wallet {
 		}
 	}
   
-	lazy private(set) var serverMessageReadIndexPublisher = {
-		CurrentValueSubject<Int?, Never>(self.serverMessageReadIndex)
-	}()
-	
-	var serverMessageReadIndex: Int? {
-		get {
-			maybeLogDefaultAccess(#function)
-			return defaults.number(forKey: Key.serverMessageReadIndex.value(id))?.intValue
-		}
-		set {
-			let key = Key.serverMessageReadIndex.value(id)
-			if let number = newValue {
-				defaults.set(NSNumber(value: number), forKey: key)
-			} else {
-				defaults.removeObject(forKey: key)
-			}
-			runOnMainThread {
-				self.serverMessageReadIndexPublisher.send(newValue)
-			}
-		}
-	}
-	
 	lazy private(set) var allowOverpaymentPublisher = {
 		CurrentValueSubject<Bool, Never>(self.allowOverpayment)
 	}()
@@ -284,6 +262,7 @@ class Prefs_Wallet {
 		defaults.removeObject(forKey: KeyDeprecated.maxFees.rawValue)
 		defaults.removeObject(forKey: KeyDeprecated.hasUpgradedSeedCloudBackups_v1.rawValue)
 		defaults.removeObject(forKey: "\(KeyDeprecated.hasDownloadedContacts_v1.rawValue)-\(id)")
+		defaults.removeObject(forKey: "\(KeyDeprecated.serverMessageReadIndex.rawValue)-\(id)")
 		
 		Prefs.didResetWallet(id)
 	}
@@ -326,9 +305,6 @@ class Prefs_Wallet {
 			
 		case Key.hasUpgradedSeedCloudBackups.prefix:
 			return printBool(value)
-			
-		case Key.serverMessageReadIndex.prefix:
-			return printInt(value)
 			
 		case Key.allowOverpayment.prefix:
 			return printBool(value)

@@ -95,6 +95,8 @@
 
     <string name="home_swapin_expired_title">期限切れ</string>
     <string name="home_swapin_expired_desc">4 か月の待機期間を過ぎたため、スワップできなくなりました。これらの資金は手動で使用する必要があります。</string>
+    <string name="home_swapin_peer_rejected_title">拒否されました</string>
+    <string name="home_swapin_peer_rejected_desc">スワップできません。これらの資金はすぐに使用できます。</string>
 
     <string name="home_final_title">ファイナルウォレット</string>
     <string name="home_final_desc">これらの資金は、閉じられた Lightning チャネルから送られたものです。手動で使用する必要があります。</string>
@@ -346,6 +348,8 @@
 
     <string name="walletinfo_onchain_swapin_refund_title">キャンセルされた資金</string>
     <string name="walletinfo_onchain_swapin_refund_description">これらの資金は期限内にスワップされませんでした。タップして使用してください。</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_title">拒否された資金</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_description">これらの資金はスワップできません。タップして使用してください。</string>
 
     <string name="walletinfo_onchain_final_about">ファイナルウォレットは、Lightning チャネルが閉じられたときや問題が発生したときに、資金が送られる場所です。通常は空のはずです。</string>
 
@@ -458,6 +462,7 @@
     <string name="outgoing_failuremessage_noroutefound">受取人に到達できないか、受取人のインバウンド流動性が不足しています。</string>
     <string name="outgoing_failuremessage_unknown">不明なエラーが発生し、支払いに失敗しました。</string>
     <string name="outgoing_failuremessage_restarted">支払いの処理中にウォレットが再起動されました。</string>
+    <string name="outgoing_failuremessage_invoice_toolarge">このインボイスは大きすぎるため処理できません。</string>
 
     <!-- spliceout: low feerate disclaimer -->
 
@@ -487,6 +492,13 @@
     <string name="swapinrefund_failed_address">このアドレスは無効です。</string>
     <string name="swapinrefund_failed_cannot_create">返金トランザクションを作成できません。</string>
     <string name="swapinrefund_success">トランザクションを公開しました。</string>
+    <string name="swapinrefund_peer_rejected_title">拒否されたスワップインを使用</string>
+    <string name="swapinrefund_peer_rejected_none_available_label">拒否されたスワップインはありません。</string>
+    <string name="swapinrefund_peer_rejected_instructions_1">この画面では、スワップできないスワップインウォレットの入金をすべて使用できます。</string>
+    <string name="swapinrefund_peer_rejected_failed_peer">トランザクションに署名できませんでした: %1$s</string>
+    <string name="swapinrefund_peer_rejected_failed_disconnected">接続されていません。安定した接続を待ってから、もう一度お試しください。</string>
+    <string name="swapinrefund_peer_rejected_failed_timeout">リクエストがタイムアウトしました。もう一度お試しください。</string>
+    <string name="swapinrefund_peer_rejected_failed_wallet_changed">スワップインウォレットが変更されました。手数料をもう一度見積もってください。</string>
     <string name="swapinrefund_success_details">トランザクションは以下でご確認いただけます。支払い履歴には表示されないため、必要な場合は今すぐ ID をコピーしてください。</string>
 
     <!-- Final wallet refund -->

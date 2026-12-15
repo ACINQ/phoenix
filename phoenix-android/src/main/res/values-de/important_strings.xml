@@ -88,6 +88,8 @@
 
     <string name="home_swapin_expired_title">Abgelaufen</string>
     <string name="home_swapin_expired_desc">Kann nach 4 Monaten Wartezeit nicht mehr auf Lightning umgetauscht werden. Diese Gelder müssen manuell ausgegeben werden.</string>
+    <string name="home_swapin_peer_rejected_title">Abgelehnt</string>
+    <string name="home_swapin_peer_rejected_desc">Kann nicht auf Lightning umgetauscht werden. Diese Gelder können sofort ausgegeben werden.</string>
 
     <string name="home_final_title">Final wallet</string>
     <string name="home_final_desc">Diese Gelder stammen aus geschlossenen Lightning-Kanäle. Sie müssen manuell ausgegeben werden.</string>
@@ -340,6 +342,8 @@
 
     <string name="walletinfo_onchain_swapin_refund_title">Abgebrochen</string>
     <string name="walletinfo_onchain_swapin_refund_description">Diese Guthaben konnten nicht rechtzeitig getauscht werden. Tippen Sie auf, um diese Guthaben auszugeben.</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_title">Abgelehnt</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_description">Diese Guthaben können nicht getauscht werden. Tippen Sie, um diese Guthaben auszugeben.</string>
 
     <string name="walletinfo_onchain_final_about">Eine On-Chain-Wallet, die von Ihrem Seed abgeleitet ist.\n\nWenn Ihre Lightning-Kanäle geschlossen werden, werden die entsprechenden Guthaben standardmäßig an die finale Wallet gesendet.</string>
 
@@ -453,6 +457,7 @@
     <string name="outgoing_failuremessage_no_available_channels">Die Zahlung konnte nicht über Ihre vorhandenen Kanäle gesendet werden.</string>
     <string name="outgoing_failuremessage_unknown">Ein unbekannter Fehler ist aufgetreten und die Zahlung ist fehlgeschlagen.</string>
     <string name="outgoing_failuremessage_restarted">Die Brieftasche wurde neu gestartet, während die Zahlung bearbeitet wurde.</string>
+    <string name="outgoing_failuremessage_invoice_toolarge">Diese Rechnung ist zu groß und kann nicht verarbeitet werden.</string>
 
     <!-- low feerate disclaimer -->
 
@@ -482,6 +487,13 @@
     <string name="swapinrefund_failed_address">Die Adresse ist ungültig.</string>
     <string name="swapinrefund_failed_cannot_create">Die Einzugstransaktion konnte nicht erstellt werden. Bitte versuchen Sie es erneut.</string>
     <string name="swapinrefund_success">Transaktion veröffentlicht.</string>
+    <string name="swapinrefund_peer_rejected_title">Abgelehnte Swap-ins ausgeben</string>
+    <string name="swapinrefund_peer_rejected_none_available_label">Keine abgelehnten Swap-ins.</string>
+    <string name="swapinrefund_peer_rejected_instructions_1">Verwenden Sie diesen Screen, um alle Einlagen der Swap-in-Wallet auszugeben, die nicht getauscht werden können.</string>
+    <string name="swapinrefund_peer_rejected_failed_peer">Die Transaktion konnte nicht signiert werden: %1$s</string>
+    <string name="swapinrefund_peer_rejected_failed_disconnected">Nicht verbunden. Warten Sie auf eine stabile Verbindung und versuchen Sie es erneut.</string>
+    <string name="swapinrefund_peer_rejected_failed_timeout">Zeitüberschreitung der Anfrage. Bitte versuchen Sie es erneut.</string>
+    <string name="swapinrefund_peer_rejected_failed_wallet_changed">Ihre Swap-in-Wallet hat sich geändert. Bitte schätzen Sie die Gebühren erneut ab.</string>
     <string name="swapinrefund_success_details">Sie können die Transaktion unten finden. Sie wird nicht in Ihrem Zahlungsverlauf erscheinen, also machen Sie bei Bedarf jetzt eine Kopie davon.</string>
 
     <!-- Final wallet refund -->

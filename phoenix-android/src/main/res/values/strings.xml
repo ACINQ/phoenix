@@ -78,6 +78,7 @@
     <string name="startup_error_start_business">Could not start the wallet</string>
     <string name="startup_error_generic">Unable to read wallet data.</string>
     <string name="startup_error_try_again">Try again</string>
+    <string name="startup_error_transient">This error may be temporary. Try rebooting your device.</string>
     <string name="startup_error_serialisation">Unhandled file serialisation</string>
     <string name="startup_error_decryption_general">Decryption failure:\n%1$s</string>
     <string name="startup_error_decryption_keystore" translatable="false">Android keystore failure:\n%1$s</string>
@@ -86,19 +87,24 @@
     <!-- Startup wallet recovery -->
 
     <string name="startup_recovery_title">Wallet recovery</string>
-    <string name="startup_recovery_instructions">This screen lets you manually recover a single wallet by entering its 12-words recovery phrase.\n\nWords must be entered in the correct order, and separated with a single space.</string>
+    <string name="startup_recovery_instructions_1">Failing to load a wallet usually comes from failures in the Android system keystore. Those may be temporary and might be fixed by a system update or by rebooting the device.</string>
+    <string name="startup_recovery_instructions_2">If this does not help, enter the 12-words recovery phrase of your wallet below. Only this wallet will be recovered. If you had other wallets, they will have to be restored later.</string>
     <string name="startup_recovery_input_label">Enter word #%1$d</string>
     <string name="startup_recovery_input_label_error">No more than 12 words!</string>
     <string name="startup_recovery_invalid">This seed is not valid</string>
 
-    <string name="startup_recovery_import_button">Import seed</string>
+    <string name="startup_recovery_check_button">Check seed…</string>
+    <string name="startup_recovery_confirm_dialog_title">Confirm wallet recovery</string>
+    <string name="startup_recovery_confirm_dialog_body">Only this wallet will be recovered. If you had other wallets in Phoenix, they will be removed. You will have to import them again using their recovery phrase.</string>
     <string name="startup_recovery_reset_button">Try again</string>
-    <string name="startup_recovery_checking">Checking seed…</string>
+    <string name="startup_recovery_checking">Processing…</string>
 
     <string name="startup_recovery_error_default">An error occurred.</string>
-    <string name="startup_recovery_error_incorrect_seed">This seed does not match any existing wallet data.</string>
+    <string name="startup_recovery_error_incorrect_seed">This seed does not match existing wallet data.</string>
     <string name="startup_recovery_error_keystore_error" translatable="false">Failed to perform keystore operations.</string>
-    <string name="startup_recovery_success_match">Recovering wallet…</string>
+    <string name="startup_recovery_success_match">Wallet imported</string>
+    <string name="startup_recovery_confirm_reset_header">Any other wallets will be removed from Phoenix.</string>
+    <string name="startup_recovery_confirm_reset_button">Remove other wallets and recover</string>
 
     <!-- Payment line -->
 
@@ -179,6 +185,7 @@
     <string name="send_offer_fetching">Fetching payment details…</string>
     <string name="send_offer_failure_title">Payment has failed</string>
     <string name="send_offer_failure_timeout">Could not retrieve payment details within a reasonable time.\n\nThe recipient may be offline or unreachable.</string>
+    <string name="send_offer_failure_invalid_response">Could not retrieve payment details.\n\nThe recipient returned an invalid response.</string>
 
     <string name="send_paymentmode_onchain">Pay on-chain</string>
     <string name="send_paymentmode_onchain_desc">On-chain transactions are typically slower and best suited for large payments.</string>
@@ -341,6 +348,8 @@
     <string translatable="false" name="spendchanneladdress_error_remote_funding_pubkey">Invalid remote funding pubkey [%1$s]</string>
     <string translatable="false" name="spendchanneladdress_error_remote_nonce">Malformed remote nonce</string>
     <string translatable="false" name="spendchanneladdress_error_sig_failed">Failed to sign transaction</string>
+    <string translatable="false" name="spendchanneladdress_error_spends_funding">Refused: this transaction spends the funding output of your channel, not a mistaken deposit</string>
+    <string translatable="false" name="spendchanneladdress_error_channels_not_loaded">Your channels are not loaded yet, try again in a moment</string>
 
     <!-- home: balance section & misc -->
 
@@ -1041,5 +1050,11 @@
     <string name="wallet_edit_secret_label">Hidden Wallet (WIP)</string>
     <string name="wallet_edit_secret_description">Wallet will not be visible in selector screens. To access the wallet, you must enter its lock PIN.</string>
     <string name="wallet_edit_pick_avatar">Pick an avatar</string>
+
+    <!-- summary of a transaction signed in a debugging tool -->
+
+    <string name="unsignedtx_details_title" translatable="false">Summary of the transaction signed:</string>
+    <string name="unsignedtx_details_output" translatable="false">%1$s to %2$s</string>
+    <string name="unsignedtx_details_unknown_script" translatable="false">a non-standard script</string>
 
 </resources>

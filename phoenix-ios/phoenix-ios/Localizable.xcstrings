@@ -2239,6 +2239,16 @@
         }
       }
     },
+    "%@ to %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ to %2$@"
+          }
+        }
+      }
+    },
     "%@:%@ minutes" : {
       "localizations" : {
         "ar" : {
@@ -7379,7 +7389,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Une erreur inconnue s\\'est produite et le paiement a échoué."
+            "value" : "Une erreur inconnue s'est produite et le paiement a échoué."
           }
         },
         "ko" : {
@@ -10024,7 +10034,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Facture Bolt12"
+            "value" : "Requête de paiement Bolt12"
           }
         },
         "ko" : {
@@ -10487,7 +10497,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossible d\\'accéder au réseau Tor. Phoenix ne fonctionnera pas correctement."
+            "value" : "Impossible d'accéder au réseau Tor. Phoenix ne fonctionnera pas correctement."
           }
         },
         "ko" : {
@@ -10533,7 +10543,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ces fonds ne peuvent plus être swappés vers Lightning après 4 mois d\\'attente. Ils doivent être dépensés manuellement."
+            "value" : "Ces fonds ne peuvent plus être swappés vers Lightning après 4 mois d'attente. Ils doivent être dépensés manuellement."
           }
         },
         "ko" : {
@@ -10543,6 +10553,9 @@
           }
         }
       }
+    },
+    "Cannot be swapped. These funds can be spent right away." : {
+
     },
     "Cannot create commit tx" : {
       "localizations" : {
@@ -10589,6 +10602,9 @@
           }
         }
       }
+    },
+    "Cannot create the refund transaction." : {
+
     },
     "Cannot start session" : {
       "localizations" : {
@@ -18232,7 +18248,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Options d\\'affichage"
+            "value" : "Options d'affichage"
           }
         },
         "ko" : {
@@ -22413,7 +22429,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Récupération de l\\'invoice..."
+            "value" : "Récupération de la requête de paiement..."
           }
         },
         "ko" : {
@@ -23739,7 +23755,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los geht\\'s"
+            "value" : "Los geht's"
           }
         },
         "es" : {
@@ -24971,7 +24987,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "J\\'ai bien sauvegardé ma clé en lieu sûr."
+            "value" : "J'ai bien sauvegardé ma clé en lieu sûr."
           }
         },
         "ko" : {
@@ -28908,7 +28924,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La requête a expirée"
+            "value" : "La requête a expiré"
           }
         },
         "ko" : {
@@ -28955,7 +28971,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "à l\\'instant"
+            "value" : "à l'instant"
           }
         },
         "ko" : {
@@ -30126,7 +30142,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paiement Lightning"
+            "value" : "Requête de paiement Lightning"
           }
         },
         "ko" : {
@@ -30174,7 +30190,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lightning Invoice"
+            "value" : "Requête de paiement Lightning"
           }
         },
         "ko" : {
@@ -34042,7 +34058,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pas d\\'accès au réseau Tor"
+            "value" : "Pas d'accès au réseau Tor"
           }
         },
         "ko" : {
@@ -34893,6 +34909,9 @@
           }
         }
       }
+    },
+    "Not connected. Wait for a stable connection and try again." : {
+
     },
     "Note: Server must have a certificate" : {
       "localizations" : {
@@ -38917,7 +38936,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Phoenix a besoin d\\'accéder à Tor pour fonctionner correctement."
+            "value" : "Phoenix a besoin d'accéder à Tor pour fonctionner correctement."
           }
         },
         "ko" : {
@@ -41057,7 +41076,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le destinataire de ce paiement n\\'est pas joignable, ou bien ne dispose pas de suffisamment de liquidité entrante."
+            "value" : "Le destinataire de ce paiement n'est pas joignable, ou bien ne dispose pas de suffisamment de liquidité entrante."
           }
         },
         "ko" : {
@@ -41450,6 +41469,12 @@
           }
         }
       }
+    },
+    "Rejected" : {
+
+    },
+    "Rejected: " : {
+
     },
     "Remote" : {
       "localizations" : {
@@ -45341,7 +45366,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afficher une facture unique"
+            "value" : "Afficher une requête de paiement à usage unique"
           }
         },
         "ko" : {
@@ -46656,6 +46681,9 @@
         }
       }
     },
+    "Spend rejected swap-ins" : {
+
+    },
     "Spending = pouring water out\nReceiving = adding more water" : {
       "localizations" : {
         "ar" : {
@@ -47485,6 +47513,9 @@
           }
         }
       }
+    },
+    "Summary of the transaction signed:" : {
+
     },
     "Support" : {
       "comment" : "HomeView: Tools menu: Label",
@@ -48649,7 +48680,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L\\'échéance de ce paiement est trop lointaine."
+            "value" : "L'échéance de ce paiement est trop lointaine."
           }
         },
         "ko" : {
@@ -49043,7 +49074,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L\\'identifiant du paiement n\\'est pas valide. Réessayez."
+            "value" : "L'identifiant du paiement n'est pas valide. Réessayez."
           }
         },
         "ko" : {
@@ -49331,7 +49362,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le montant du paiement n\\'est pas valide."
+            "value" : "Le montant du paiement n'est pas valide."
           }
         },
         "ko" : {
@@ -49469,7 +49500,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le paiement n\\'a pas pu être transmis au destinataire. Il est probable qu\\'il n\\'ait pas suffisamment de liquidité entrante."
+            "value" : "Le paiement n'a pas pu être transmis au destinataire. Il est probable qu'il n'ait pas suffisamment de liquidité entrante."
           }
         },
         "ko" : {
@@ -49515,7 +49546,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le paiement n\\'a pas pu être envoyé via les canaux disponibles."
+            "value" : "Le paiement n'a pas pu être envoyé via les canaux disponibles."
           }
         },
         "ko" : {
@@ -49561,7 +49592,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le paiement a été rejeté par le destinataire. Il se peut que ce paiement ait déjà été payée."
+            "value" : "Le paiement a été rejeté par le destinataire. Il se peut que ce paiement ait déjà été réglé."
           }
         },
         "ko" : {
@@ -49607,7 +49638,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La facture reçue est déjà en cours."
+            "value" : "Cette requête de paiement est déjà en train d'être payée."
           }
         },
         "ko" : {
@@ -49755,6 +49786,9 @@
           }
         }
       }
+    },
+    "The request timed out. Please try again." : {
+
     },
     "The scanned QR code is not a bitcoin address" : {
       "comment" : "Error message - parsing bitcoin address",
@@ -50143,6 +50177,9 @@
         }
       }
     },
+    "The transaction could not be signed: %@" : {
+
+    },
     "The transaction may take 30 minutes or more to confirm on the bitcoin blockchain" : {
       "localizations" : {
         "ar" : {
@@ -50373,6 +50410,9 @@
         }
       }
     },
+    "These funds cannot be swapped. Tap to spend." : {
+
+    },
     "These funds come from closed Lightning channels. They must be spent manually." : {
       "localizations" : {
         "ar" : {
@@ -50454,7 +50494,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ces fonds n\\'ont pas été swappés à temps. Cliquez ici pour dépenser ces fonds."
+            "value" : "Ces fonds n'ont pas été swappés à temps. Cliquez ici pour dépenser ces fonds."
           }
         },
         "ko" : {
@@ -51173,6 +51213,52 @@
         }
       }
     },
+    "This invoice is too large and cannot be processed." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذه الفاتورة كبيرة جدًا ولا يمكن معالجتها."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tato faktura je příliš velká a nelze ji zpracovat."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Rechnung ist zu groß und kann nicht verarbeitet werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta factura es demasiado grande y no se puede procesar."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta factura es demasiado grande y no se puede procesar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette requête de paiement est trop volumineuse et ne peut pas être traitée."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 인보이스는 너무 커서 처리할 수 없습니다."
+          }
+        }
+      }
+    },
     "This invoice uses unsupported features. Make sure you're on the latest Phoenix version." : {
       "localizations" : {
         "ar" : {
@@ -51208,7 +51294,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cette facture utilise des fonctionnalités non prises en charge. Assurez-vous que vous disposez de la dernière version de Phoenix."
+            "value" : "Cette requête de paiement utilise des fonctionnalités non prises en charge. Assurez-vous de disposer de la dernière version de Phoenix."
           }
         },
         "ko" : {
@@ -51254,7 +51340,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il s\\'agit d\\'une adresse humainement compréhensible associée à votre code de paiement Bolt12."
+            "value" : "Il s'agit d'une adresse humainement compréhensible associée à votre code de paiement Bolt12."
           }
         },
         "ko" : {
@@ -51545,6 +51631,53 @@
         }
       }
     },
+    "This offer is not for %@" : {
+      "comment" : "Error message - paying a Bolt12 offer",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "العرض ليس لـ %@"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nabídka není určena pro %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Angebot ist nicht für %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La oferta no es para %@"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La oferta no es para %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette offre n'est pas pour %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 오퍼는 %@용이 아닙니다"
+          }
+        }
+      }
+    },
     "This payment exceeds your balance." : {
       "localizations" : {
         "ar" : {
@@ -51627,7 +51760,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce paiement est déjà en cours de traitement. Veuillez attendre qu\\'il soit terminé."
+            "value" : "Ce paiement est déjà en cours de traitement. Veuillez attendre qu'il soit terminé."
           }
         },
         "ko" : {
@@ -51673,7 +51806,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cela nécessite l\\'installation d\\'une application VPN Tor Proxy tierce telle que Orbot."
+            "value" : "Cela nécessite l'installation d'une application VPN Tor Proxy tierce telle que Orbot."
           }
         },
         "ko" : {
@@ -51960,7 +52093,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L\\'application sera réinitialisée, comme si vous veniez de l\\'installer."
+            "value" : "L'application sera réinitialisée, comme si vous veniez de l'installer."
           }
         },
         "ko" : {
@@ -55001,6 +55134,9 @@
         }
       }
     },
+    "Use this screen to spend all the deposits on your swap-in wallet that cannot be swapped." : {
+
+    },
     "Use this screen to spend all the deposits on your swap-in wallet that were not swapped in time and have now expired. This does not affect your existing Lightning channels, or the pending swap-ins." : {
       "localizations" : {
         "ar" : {
@@ -56699,7 +56835,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vous voulez une adresse plus jolie ? Utilisez des services tiers, ou hébergez vous-même l\\'adresse!"
+            "value" : "Vous voulez une adresse plus jolie ? Utilisez des services tiers, ou hébergez vous-même l'adresse!"
           }
         },
         "ko" : {
@@ -57766,7 +57902,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avec Phoenix, envoyer et recevoir des Bitcoins n\\'a jamais été aussi simple et sûr."
+            "value" : "Avec Phoenix, envoyer et recevoir des Bitcoins n'a jamais été aussi simple et sûr."
           }
         },
         "ko" : {
@@ -59111,7 +59247,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vous avez trop de paiements en attente. Réessayez une fois qu\\'ils sont terminés."
+            "value" : "Vous avez trop de paiements en attente. Réessayez une fois qu'ils sont terminés."
           }
         },
         "ko" : {
@@ -59766,7 +59902,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Votre canal de paiement est toujours en cours d\\'ouverture. Attendez et réessayez."
+            "value" : "Votre canal de paiement est toujours en cours d'ouverture. Attendez et réessayez."
           }
         },
         "ko" : {
@@ -60237,6 +60373,9 @@
           }
         }
       }
+    },
+    "Your swap-in wallet has changed. Please prepare the transaction again." : {
+
     },
     "Your wallet is empty. The first payment you receive must be at least **%@**." : {
       "comment" : "Minimum amount description.",

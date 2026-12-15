@@ -6,6 +6,7 @@ enum PayOfferProblem {
 	case errorFromRecipient
 	case invoiceMismatch
 	case malformedResponse
+	case invalidChain
 	case other
 	
 	func localizedDescription() -> String {
@@ -17,6 +18,8 @@ enum PayOfferProblem {
 		case .invoiceMismatch: fallthrough
 		case .malformedResponse:
 			return String(localized: "Could not retrieve payment details. Received invalid response from node.")
+		case .invalidChain:
+			return String(localized: "This offer is not for \(Biz.business.chain.name)")
 		case .other:
 			return String(localized: "Unknown offer error")
 		}
@@ -35,6 +38,7 @@ enum PayOfferProblem {
 			case .errorFromRecipient(_) : return PayOfferProblem.errorFromRecipient
 			case .invoiceMismatch(_)    : return PayOfferProblem.invoiceMismatch
 			case .malformedResponse(_)  : return PayOfferProblem.malformedResponse
+			case .invalidChain(_)       : return PayOfferProblem.invalidChain
 		}
 	}
 }

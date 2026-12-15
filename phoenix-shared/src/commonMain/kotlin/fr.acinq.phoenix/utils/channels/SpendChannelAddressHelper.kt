@@ -138,6 +138,28 @@ object SpendChannelAddressHelper {
             return@withContext SpendChannelAddressResult.Failure.InvalidChannelBackup
         }
 
+        // The tool is meant to recover coins sent by mistake to a channel address. Those coins are not a channel's funding output: if the pasted
+        // transaction spends the funding output of any of our channels (active commitment or not), it would spend a channel itself, and must never
+        // be signed. We compare full outpoints and not txids: a mistaken deposit can be another output of a funding transaction, for example when
+        // the user splices out to the channel's own address. Closed channels are not in this list, but their funding outputs are already spent.
+        //
+        // The pasted channel data cannot be trusted for this check: it is peer storage, which is held by our peer, and an outdated version (for
+        // example from before a splice) would not contain the latest funding transaction. We use our local channels, and the pasted data on top.
+        val localChannels = business.peerManager.channelsFlow.value ?: run {
+            log.error { "local channels are not loaded yet" }
+            return@withContext SpendChannelAddressResult.Failure.LocalChannelsNotLoaded
+        }
+        val spentOutPoint = unsignedTx.txIn.first().outPoint
+        val fundingOutPoints = (localChannels.values.map { it.state } + channelState)
+            .filterIsInstance<ChannelStateWithCommitments>()
+            .flatMap { it.commitments.active + it.commitments.inactive }
+            .map { it.fundingInput }
+            .toSet()
+        if (spentOutPoint in fundingOutPoints) {
+            log.error { "refusing to sign a transaction that spends the funding output of a channel: outpoint=$spentOutPoint" }
+            return@withContext SpendChannelAddressResult.Failure.SpendsChannelFundingOutpoint
+        }
+
         val channelKeyPath = channelState.commitments.channelParams.localParams.fundingKeyPath
         val channelKeys = peer.nodeParams.keyManager.channelKeys(channelKeyPath)
 
@@ -145,7 +167,7 @@ object SpendChannelAddressHelper {
             val localFundingKey = channelKeys.fundingKey(fundingTxIndex)
 
             val outputScript = Script.pay2tr(internalKey = Scripts.Taproot.musig2Aggregate(localFundingKey.publicKey(), remoteFundingPubKey), Crypto.TaprootTweak.KeyPathTweak)
-            val inputInfo = Transactions.InputInfo(unsignedTx.txIn.first().outPoint, TxOut(amount, outputScript))
+            val inputInfo = Transactions.InputInfo(spentOutPoint, TxOut(amount, outputScript))
 
             val tx = Transactions.SpliceTx(inputInfo, unsignedTx)
             val localNonce = Musig2.generateNonce(sessionId = randomBytes32(), signingKey = Either.Left(localFundingKey), publicKeys = listOf(localFundingKey.publicKey()), message = null, extraInput = null)
@@ -183,5 +205,9 @@ sealed class SpendChannelAddressResult {
         data object RemoteNonceMalformed : Failure()
         data class RemoteFundingPubkeyMalformed(val details: String) : Failure()
         data object SigningFailure : Failure()
+        /** The transaction spends the funding output of one of the channel's commitments, which is the live channel and not a mistaken deposit. */
+        data object SpendsChannelFundingOutpoint : Failure()
+        /** The local channels must be loaded, to check that the transaction does not spend one of them. */
+        data object LocalChannelsNotLoaded : Failure()
     }
 }

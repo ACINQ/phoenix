@@ -95,6 +95,8 @@
 
     <string name="home_swapin_expired_title">Термін дії минув</string>
     <string name="home_swapin_expired_desc">Їх більше не можна обміняти після 4 місяців очікування. Ці кошти потрібно витратити вручну.</string>
+    <string name="home_swapin_peer_rejected_title">Відхилено</string>
+    <string name="home_swapin_peer_rejected_desc">Їх не можна обміняти. Ці кошти можна витратити одразу.</string>
 
     <string name="home_final_title">Кінцевий гаманець</string>
     <string name="home_final_desc">Ці кошти надійшли із закритих каналів Lightning. Їх потрібно витратити вручну.</string>
@@ -346,6 +348,8 @@
 
     <string name="walletinfo_onchain_swapin_refund_title">Скасовані кошти</string>
     <string name="walletinfo_onchain_swapin_refund_description">Ці кошти не було обміняно вчасно. Торкніться, щоб витратити.</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_title">Відхилені кошти</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_description">Ці кошти не можна обміняти. Торкніться, щоб витратити.</string>
 
     <string name="walletinfo_onchain_final_about">Кінцевий гаманець — це місце, куди надсилаються кошти, коли канали Lightning закриваються або в разі проблем. Зазвичай він має бути порожнім.</string>
 
@@ -458,6 +462,7 @@
     <string name="outgoing_failuremessage_noroutefound">Отримувач недосяжний або не має достатньо вхідної ліквідності.</string>
     <string name="outgoing_failuremessage_unknown">Сталася невідома помилка, і платіж не вдався.</string>
     <string name="outgoing_failuremessage_restarted">Гаманець було перезапущено під час обробки платежу.</string>
+    <string name="outgoing_failuremessage_invoice_toolarge">Цей рахунок завеликий, і його неможливо обробити.</string>
 
     <!-- spliceout: low feerate disclaimer -->
 
@@ -487,6 +492,13 @@
     <string name="swapinrefund_failed_address">Ця адреса недійсна.</string>
     <string name="swapinrefund_failed_cannot_create">Не вдалося створити транзакцію повернення.</string>
     <string name="swapinrefund_success">Транзакцію опубліковано.</string>
+    <string name="swapinrefund_peer_rejected_title">Витратити відхилені swap-in</string>
+    <string name="swapinrefund_peer_rejected_none_available_label">Немає відхилених swap-in.</string>
+    <string name="swapinrefund_peer_rejected_instructions_1">Скористайтеся цим екраном, щоб витратити всі депозити swap-in гаманця, які не можна обміняти.</string>
+    <string name="swapinrefund_peer_rejected_failed_peer">Не вдалося підписати транзакцію: %1$s</string>
+    <string name="swapinrefund_peer_rejected_failed_disconnected">Немає з’єднання. Дочекайтеся стабільного з’єднання та спробуйте ще раз.</string>
+    <string name="swapinrefund_peer_rejected_failed_timeout">Час очікування запиту вичерпано. Спробуйте ще раз.</string>
+    <string name="swapinrefund_peer_rejected_failed_wallet_changed">Ваш swap-in гаманець змінився. Оцініть комісії ще раз.</string>
     <string name="swapinrefund_success_details">Ви можете знайти транзакцію нижче. Вона не зʼявиться в історії платежів, тому за потреби скопіюйте її ID зараз.</string>
 
     <!-- Final wallet refund -->

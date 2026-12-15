@@ -91,6 +91,8 @@
 
     <string name="home_swapin_expired_title">Expirado</string>
     <string name="home_swapin_expired_desc">Não pode mais ser trocado para Lightning, após 4 meses de espera. Esses fundos devem ser gastos manualmente.</string>
+    <string name="home_swapin_peer_rejected_title">Rejeitado</string>
+    <string name="home_swapin_peer_rejected_desc">Não pode ser trocado para Lightning. Esses fundos podem ser gastos imediatamente.</string>
 
     <string name="home_final_title">Carteira final</string>
     <string name="home_final_desc">Esses fundos vêm de canais Lightning fechados. Eles devem ser gastos manualmente.</string>
@@ -343,6 +345,8 @@
 
     <string name="walletinfo_onchain_swapin_refund_title">Cancelado</string>
     <string name="walletinfo_onchain_swapin_refund_description">Esses fundos não foram trocados a tempo. Toque para gastar esses fundos.</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_title">Rejeitado</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_description">Esses fundos não podem ser trocados. Toque para gastar esses fundos.</string>
 
     <string name="walletinfo_onchain_final_about">Uma carteira na cadeia derivada de sua semente.\n\nA carteira final é para onde os fundos são enviados por padrão quando seus canais Lightning são fechados.</string>
 
@@ -453,6 +457,7 @@
     <string name="outgoing_failuremessage_no_available_channels">Não foi possível enviar o pagamento por meio de seus canais existentes.</string>
     <string name="outgoing_failuremessage_unknown">Ocorreu um erro desconhecido e o pagamento falhou.</string>
     <string name="outgoing_failuremessage_restarted">A carteira foi reiniciada enquanto o pagamento estava sendo processado.</string>
+    <string name="outgoing_failuremessage_invoice_toolarge">Esta fatura é grande demais e não pode ser processada.</string>
 
     <string name="outgoing_failuremessage_alreadypaid">Este pagamento já foi pago.</string>
     <string name="outgoing_failuremessage_noroutefound">O destinatário não está contactável ou não tem liquidez de entrada suficiente.</string>
@@ -485,6 +490,13 @@
     <string name="swapinrefund_failed_address">Endereço inválido.</string>
     <string name="swapinrefund_failed_cannot_create">Não foi possível criar a transação de cobrança. Por favor, tente novamente.</string>
     <string name="swapinrefund_success">Transação publicada.</string>
+    <string name="swapinrefund_peer_rejected_title">Gastar swap-ins rejeitados</string>
+    <string name="swapinrefund_peer_rejected_none_available_label">Nenhum swap-in rejeitado.</string>
+    <string name="swapinrefund_peer_rejected_instructions_1">Use esta tela para gastar todos os depósitos da carteira swap-in que não podem ser trocados.</string>
+    <string name="swapinrefund_peer_rejected_failed_peer">Não foi possível assinar a transação: %1$s</string>
+    <string name="swapinrefund_peer_rejected_failed_disconnected">Sem conexão. Aguarde uma conexão estável e tente novamente.</string>
+    <string name="swapinrefund_peer_rejected_failed_timeout">A solicitação expirou. Tente novamente.</string>
+    <string name="swapinrefund_peer_rejected_failed_wallet_changed">Sua carteira swap-in mudou. Estime as taxas novamente.</string>
     <string name="swapinrefund_success_details">Você pode encontrar a transação abaixo. Ela não aparecerá em seu histórico de pagamentos, portanto, faça uma cópia agora, se necessário.</string>
 
     <!-- Final wallet refund -->

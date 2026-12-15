@@ -110,15 +110,18 @@ class PeerManager(
      * the swap-in wallet flow. The UI would be incorrect for a while.
      *
      * See [SwapInManager.reservedWalletInputs] for details.
+     *
+     * Utxos that our peer rejected are put in a dedicated bucket.
      */
     @OptIn(ExperimentalCoroutinesApi::class)
     val swapInWallet = peerState.filterNotNull().flatMapLatest { peer ->
-        combine(peer.currentTipFlow.filterNotNull(), peer.channelsFlow, peer.phoenixSwapInWallet.wallet.walletStateFlow) { currentBlockHeight, channels, swapInWallet ->
+        combine(peer.currentTipFlow.filterNotNull(), peer.channelsFlow, peer.phoenixSwapInWallet.wallet.walletStateFlow, peer.rejectedSwapInsFlow) { currentBlockHeight, channels, swapInWallet, rejectedSwapIns ->
             val reservedInputs = SwapInManager.reservedWalletInputs(channels.values.filterIsInstance<PersistedChannelState>())
             val walletWithoutReserved = swapInWallet.withoutReservedUtxos(reservedInputs)
             walletWithoutReserved.withConfirmations(
                 currentBlockHeight = currentBlockHeight,
-                swapInParams = peer.walletParams.swapInParams
+                swapInParams = peer.walletParams.swapInParams,
+                rejectedOutPoints = rejectedSwapIns,
             )
         }
     }.stateIn(

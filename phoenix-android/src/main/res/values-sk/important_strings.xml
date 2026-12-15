@@ -91,6 +91,8 @@
 
     <string name="home_swapin_expired_title">Platnosť vypršala</string>
     <string name="home_swapin_expired_desc">Po 4 mesiacoch čakania už nie je možné vymeniť za Lightning. Tieto prostriedky sa musia minúť manuálne.</string>
+    <string name="home_swapin_peer_rejected_title">Odmietnuté</string>
+    <string name="home_swapin_peer_rejected_desc">Nie je možné vymeniť za Lightning. Tieto prostriedky je možné minúť okamžite.</string>
 
     <string name="home_final_title">Konečná peňaženka</string>
     <string name="home_final_desc">Tieto prostriedky pochádzajú z uzavretých kanálov Lightning. Musia sa minúť manuálne.</string>
@@ -342,6 +344,8 @@
 
     <string name="walletinfo_onchain_swapin_refund_title">Zrušené prostriedky</string>
     <string name="walletinfo_onchain_swapin_refund_description">Tieto prostriedky neboli včas vymenené. Klepnutím na minúť tieto prostriedky.</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_title">Odmietnuté prostriedky</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_description">Tieto prostriedky nie je možné vymeniť. Klepnutím ich miniete.</string>
 
     <string name="walletinfo_onchain_final_about">On-chain peňaženka odvodená z vášho seedu.\n\nKonečná peňaženka je miesto, kam sa v predvolenom nastavení posielajú prostriedky, keď sú vaše Lightning kanály zatvorené.</string>
 
@@ -453,6 +457,7 @@
     <string name="outgoing_failuremessage_no_available_channels">Platbu nebolo možné odoslať prostredníctvom existujúcich kanálov.</string>
     <string name="outgoing_failuremessage_unknown">Nastala neznáma chyba a platba zlyhala.</string>
     <string name="outgoing_failuremessage_restarted">Peňaženka bola reštartovaná počas spracovania platby.</string>
+    <string name="outgoing_failuremessage_invoice_toolarge">Táto faktúra je príliš veľká a nedá sa spracovať.</string>
 
     <string name="outgoing_failuremessage_alreadypaid">Táto platba už bola uhradená.</string>
     <string name="outgoing_failuremessage_noroutefound">Príjemca nie je dosiahnuteľný alebo nemá dostatočnú prichádzajúcu likviditu.</string>
@@ -485,6 +490,13 @@
     <string name="swapinrefund_failed_address">Nesprávna adresa.</string>
     <string name="swapinrefund_failed_cannot_create">Nie je možné vytvoriť transakciu inkasa. Skúste to prosím znova.</string>
     <string name="swapinrefund_success">Zverejnená transakcia.</string>
+    <string name="swapinrefund_peer_rejected_title">Minúť odmietnuté swap-iny</string>
+    <string name="swapinrefund_peer_rejected_none_available_label">Žiadne odmietnuté swap-iny.</string>
+    <string name="swapinrefund_peer_rejected_instructions_1">Na tejto obrazovke môžete minúť všetky vklady vo swap-in peňaženke, ktoré nie je možné previesť na Lightning.</string>
+    <string name="swapinrefund_peer_rejected_failed_peer">Transakciu sa nepodarilo podpísať: %1$s</string>
+    <string name="swapinrefund_peer_rejected_failed_disconnected">Nepripojené. Počkajte na stabilné pripojenie a skúste to znova.</string>
+    <string name="swapinrefund_peer_rejected_failed_timeout">Časový limit požiadavky vypršal. Skúste to znova.</string>
+    <string name="swapinrefund_peer_rejected_failed_wallet_changed">Vaša swap-in peňaženka sa zmenila. Odhadnite poplatky znova.</string>
     <string name="swapinrefund_success_details">Transakciu nájdete nižšie. Nebude sa zobrazovať v histórii platieb, preto si teraz vytvorte jej kópiu, ak ju potrebujete.</string>
 
     <!-- Final wallet refund -->

@@ -21,7 +21,6 @@ import fr.acinq.lightning.logging.debug
 import fr.acinq.lightning.logging.error
 import fr.acinq.lightning.logging.info
 import fr.acinq.phoenix.data.WalletContext
-import fr.acinq.phoenix.data.WalletNotice
 import fr.acinq.phoenix.managers.NodeParamsManager
 import fr.acinq.phoenix.utils.extensions.phoenixName
 import io.ktor.client.HttpClient
@@ -44,7 +43,6 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.booleanOrNull
-import kotlinx.serialization.json.int
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -54,7 +52,7 @@ import kotlin.time.Duration.Companion.seconds
 /**
  * Manages HTTP calls to the LSP endpoint that fetch contextual information about the wallet or
  * the service. For example, check what is the latest available version of Phoenix, or if the
- * has an important notice that the user should be aware of.
+ * mempool is congested.
  */
 class WalletContextManager(
     loggerFactory: LoggerFactory
@@ -69,12 +67,7 @@ class WalletContextManager(
         }
     }
 
-    private var walletNoticePollingJob: Job? = null
     private var walletContextPollingJob: Job? = null
-
-    /** Wallet notices are short messages provided by the LSP and displayed in the Home screen. */
-    private val _walletNotice = MutableStateFlow<WalletNotice?>(null)
-    val walletNotice = _walletNotice.asStateFlow()
 
     /**
      * The [WalletContext] contains some information about the context in which the wallet operates. A lot of the
@@ -85,12 +78,10 @@ class WalletContextManager(
 
     fun startJobs() {
         startWalletContextJob()
-        startWalletNoticeJob()
     }
 
     fun stopJobs() {
         walletContextPollingJob?.cancel()
-        walletNoticePollingJob?.cancel()
     }
 
     /** Starts a coroutine that continuously polls the wallet-context endpoint. The coroutine is tracked in [walletContextPollingJob]. */
@@ -147,54 +138,6 @@ class WalletContextManager(
                 )
             } catch (e: Exception) {
                 log.error { "could not parse wallet-context response: ${e.message}" }
-                null
-            }
-        }
-    }
-
-    /** Starts a coroutine that continuously polls the wallet-notice endpoint. The coroutine is tracked in [walletNoticePollingJob]. */
-    private fun startWalletNoticeJob() {
-        if (walletNoticePollingJob?.isActive == true) {
-            log.debug { "wallet-notice-job is already running!" }
-            return
-        }
-        walletNoticePollingJob = scope.launch {
-            var pause = 30.seconds
-            while (isActive) {
-                pause = (pause * 2).coerceAtMost(10.minutes)
-                fetchWalletNotice()?.let {
-                    _walletNotice.value = it
-                    pause = 180.minutes
-                }
-                delay(pause)
-            }
-        }
-    }
-
-    /** Fetches and parses the wallet context from the wallet context remote endpoint. Returns null if resource is unavailable or unreadable. */
-    private suspend fun fetchWalletNotice(): WalletNotice? {
-        return try {
-            httpClient.get("https://acinq.co/phoenix/walletnotice.json")
-        } catch (_: Exception) {
-            try {
-                httpClient.get("https://s3.eu-west-1.amazonaws.com/acinq.co/phoenix/walletnotice.json")
-            } catch (_: Exception) {
-                null
-            }
-        }?.let { response ->
-            try {
-                if (response.status.isSuccess()) {
-                    val json = jsonFormat.decodeFromString<JsonObject>(response.bodyAsText())
-                    log.debug { "fetched wallet-notice=$json" }
-                    val notice = json["notice"]!!
-                    val message = notice.jsonObject["message"]!!.jsonPrimitive.content
-                    val index = notice.jsonObject["index"]!!.jsonPrimitive.int
-                    WalletNotice(message = message, index = index)
-                } else {
-                    null
-                }
-            } catch (e: Exception) {
-                log.debug { "failed to read wallet-notice response: ${e.message}" }
                 null
             }
         }

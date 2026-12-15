@@ -13,6 +13,7 @@ struct MinerFeeSheet: View {
 	enum Target {
 		case spliceOut(btcAddress: String, amount: Bitcoin_kmpSatoshi)
 		case expiredSwapIn(btcAddress: String)
+		case rejectedSwapIn(btcAddress: String)
 		case finalWallet(btcAddress: String)
 		case simpleClose(channelIds: [Bitcoin_kmpByteVector32])
 	}
@@ -579,6 +580,8 @@ struct MinerFeeSheet: View {
 			updateMinerFeeInfo_SpliceOut(feePerKw, btcAddress, amount)
 		case .expiredSwapIn(let btcAddress):
 			updateMinerFeeInfo_ExpiredSwapIn(feePerKw, btcAddress)
+		case .rejectedSwapIn(let btcAddress):
+			updateMinerFeeInfo_RejectedSwapIn(feePerKw, btcAddress)
 		case .finalWallet(let btcAddress):
 			updateMinerFeeInfo_FinalWallet(feePerKw, btcAddress)
 		case .simpleClose(let channelIds):
@@ -672,6 +675,43 @@ struct MinerFeeSheet: View {
 		
 		minerFeeInfo = MinerFeeInfo(
 			pubKeyScript: nil,
+			transaction: tx,
+			feerate: feePerKw,
+			minerFee: minerFee
+		)
+	}
+	
+	func updateMinerFeeInfo_RejectedSwapIn(
+		_ feePerKw: Lightning_kmpFeeratePerKw,
+		_ btcAddress: String
+	) {
+		log.trace("updateMinerFeeInfo_RejectedSwapIn()")
+		
+		let chain = Biz.business.chain
+		guard
+			let peer = Biz.business.peerManager.peerStateValue(),
+			let scriptVector = Parser.shared.addressToPublicKeyScriptOrNull(chain: chain, address: btcAddress)
+		else {
+			return
+		}
+		
+		// The transaction is not signed yet: it must be co-signed by the server when sending.
+		let pair: KotlinPair<Bitcoin_kmpTransaction, Bitcoin_kmpSatoshi>? =
+			peer.estimateFeeForRejectedSwapInRefund(
+				scriptPubKey: scriptVector,
+				feerate: feePerKw
+			)
+		
+		guard
+			let tx = pair?.first,
+			let minerFee = pair?.second
+		else {
+			log.debug("updateMinerFeeInfo_RejectedSwapIn: peer.estimateFeeForRejectedSwapInRefund() returned null")
+			return
+		}
+		
+		minerFeeInfo = MinerFeeInfo(
+			pubKeyScript: scriptVector,
 			transaction: tx,
 			feerate: feePerKw,
 			minerFee: minerFee

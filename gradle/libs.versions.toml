@@ -1,6 +1,6 @@
 [versions]
-lightningkmp = "1.13.2"
-secp256k1 = "0.24.0" # keep in check with lightning-kmp secp version
+lightningkmp = "1.14.1"
+secp256k1 = "0.26.0" # keep in check with lightning-kmp secp version
 
 kotlin = "2.3.10"
 ktor = "3.4.0"
@@ -39,7 +39,7 @@ playservices = "18.9.0"
 junit = "4.13.2"
 espresso = "3.7.0"
 robolectric = "4.13"
-agp = "8.13.2"
+agp = "9.5.0"
 
 [libraries]
 agp = { module = "com.android.tools.build:gradle", version.ref = "agp" }

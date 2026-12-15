@@ -28,6 +28,7 @@ import fr.acinq.lightning.db.LightningOutgoingPayment
 import fr.acinq.lightning.io.OfferNotPaid
 import fr.acinq.lightning.io.PaymentNotSent
 import fr.acinq.lightning.io.PaymentSent
+import fr.acinq.lightning.payment.Bolt12InvoiceRequestFailure
 import fr.acinq.lightning.payment.OutgoingPaymentFailure
 import fr.acinq.lightning.wire.OfferTypes
 import fr.acinq.phoenix.managers.DatabaseManager
@@ -48,7 +49,7 @@ sealed class OfferState {
         data class SendingOffer(val payment: LightningOutgoingPayment) : Complete()
         sealed class Failed : Complete() {
             data class Error(val throwable: Throwable) : Failed()
-            data object CouldNotGetInvoice : Failed()
+            data class CouldNotGetInvoice(val reason: Bolt12InvoiceRequestFailure) : Failed()
             data class PaymentNotSent(val reason: OutgoingPaymentFailure) : Failed()
             data object PayerNoteTooLong : Failed()
         }
@@ -87,10 +88,10 @@ class SendOfferViewModel(
                 payerKey = payerKey,
                 payerNote = payerNote,
                 fetchInvoiceTimeout = 30.seconds,
-                // FIXME: this method should accept a trampolineFees parameter
+                trampolineFeesOverride = null
             )
             when (paymentResult) {
-                is OfferNotPaid -> state = OfferState.Complete.Failed.CouldNotGetInvoice
+                is OfferNotPaid -> state = OfferState.Complete.Failed.CouldNotGetInvoice(paymentResult.reason)
                 is PaymentNotSent -> state = OfferState.Complete.Failed.PaymentNotSent(paymentResult.reason)
                 is PaymentSent -> state = OfferState.Complete.SendingOffer(paymentResult.payment)
             }

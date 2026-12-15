@@ -95,6 +95,8 @@
 
     <string name="home_swapin_expired_title">Wygasłe</string>
     <string name="home_swapin_expired_desc">Po 4 miesiącach oczekiwania środki nie mogą już zostać wymienione. Należy je wydać ręcznie.</string>
+    <string name="home_swapin_peer_rejected_title">Odrzucone</string>
+    <string name="home_swapin_peer_rejected_desc">Środki nie mogą zostać wymienione. Można je wydać od razu.</string>
 
     <string name="home_final_title">Portfel końcowy</string>
     <string name="home_final_desc">Te środki pochodzą z zamkniętych kanałów Lightning. Należy je wydać ręcznie.</string>
@@ -346,6 +348,8 @@
 
     <string name="walletinfo_onchain_swapin_refund_title">Anulowane środki</string>
     <string name="walletinfo_onchain_swapin_refund_description">Te środki nie zostały wymienione na czas. Dotknij, aby je wydać.</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_title">Odrzucone środki</string>
+    <string name="walletinfo_onchain_swapin_peer_rejected_description">Tych środków nie można wymienić. Dotknij, aby je wydać.</string>
 
     <string name="walletinfo_onchain_final_about">Portfel końcowy to miejsce, do którego trafiają środki po zamknięciu kanałów Lightning lub w razie problemów. Zwykle powinien być pusty.</string>
 
@@ -458,6 +462,7 @@
     <string name="outgoing_failuremessage_noroutefound">Odbiorca jest nieosiągalny lub nie ma wystarczającej płynności przychodzącej.</string>
     <string name="outgoing_failuremessage_unknown">Wystąpił nieznany błąd i płatność nie powiodła się.</string>
     <string name="outgoing_failuremessage_restarted">Portfel został ponownie uruchomiony podczas przetwarzania płatności.</string>
+    <string name="outgoing_failuremessage_invoice_toolarge">Ta faktura jest zbyt duża i nie może zostać przetworzona.</string>
 
     <!-- spliceout: low feerate disclaimer -->
 
@@ -487,6 +492,13 @@
     <string name="swapinrefund_failed_address">Ten adres jest nieprawidłowy.</string>
     <string name="swapinrefund_failed_cannot_create">Nie można utworzyć transakcji zwrotu.</string>
     <string name="swapinrefund_success">Transakcja została opublikowana.</string>
+    <string name="swapinrefund_peer_rejected_title">Wydaj odrzucone swap-iny</string>
+    <string name="swapinrefund_peer_rejected_none_available_label">Brak odrzuconych swap-inów.</string>
+    <string name="swapinrefund_peer_rejected_instructions_1">Ten ekran umożliwia wydanie wszystkich depozytów portfela swap-in, których nie można wymienić.</string>
+    <string name="swapinrefund_peer_rejected_failed_peer">Nie udało się podpisać transakcji: %1$s</string>
+    <string name="swapinrefund_peer_rejected_failed_disconnected">Brak połączenia. Poczekaj na stabilne połączenie i spróbuj ponownie.</string>
+    <string name="swapinrefund_peer_rejected_failed_timeout">Upłynął limit czasu żądania. Spróbuj ponownie.</string>
+    <string name="swapinrefund_peer_rejected_failed_wallet_changed">Portfel swap-in uległ zmianie. Oszacuj opłaty ponownie.</string>
     <string name="swapinrefund_success_details">Transakcja znajduje się poniżej. Nie pojawi się w historii płatności, dlatego w razie potrzeby należy teraz skopiować jej identyfikator.</string>
 
     <!-- Final wallet refund -->

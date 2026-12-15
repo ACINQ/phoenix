@@ -115,6 +115,7 @@ object DiagnosticsHelper {
         result.appendLine("${TAB}deeply confirmed: (${printAmount(swapInWallet.deeplyConfirmed.balance)}) ${swapInWallet.deeplyConfirmed}")
         result.appendLine("${TAB}locked until refund: (${printAmount(swapInWallet.lockedUntilRefund.balance)}) ${swapInWallet.lockedUntilRefund}")
         result.appendLine("${TAB}ready for refund: (${printAmount(swapInWallet.readyForRefund.balance)}) ${swapInWallet.readyForRefund}")
+        result.appendLine("${TAB}rejected: (${printAmount(swapInWallet.rejected.balance)}) ${swapInWallet.rejected}")
         result.appendLine("]")
         result.appendLine("swap-in address (legacy): ${swapInLegacy?.first}")
         result.appendLine("swap-in addresses (taproot): [")
