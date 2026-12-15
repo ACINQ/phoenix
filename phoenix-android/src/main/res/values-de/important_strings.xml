@@ -453,6 +453,7 @@
     <string name="outgoing_failuremessage_no_available_channels">Die Zahlung konnte nicht über Ihre vorhandenen Kanäle gesendet werden.</string>
     <string name="outgoing_failuremessage_unknown">Ein unbekannter Fehler ist aufgetreten und die Zahlung ist fehlgeschlagen.</string>
     <string name="outgoing_failuremessage_restarted">Die Brieftasche wurde neu gestartet, während die Zahlung bearbeitet wurde.</string>
+    <string name="outgoing_failuremessage_invoice_toolarge">Diese Rechnung ist zu groß und kann nicht verarbeitet werden.</string>
 
     <!-- low feerate disclaimer -->
 

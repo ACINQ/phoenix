@@ -458,6 +458,7 @@
     <string name="outgoing_failuremessage_noroutefound">受取人に到達できないか、受取人のインバウンド流動性が不足しています。</string>
     <string name="outgoing_failuremessage_unknown">不明なエラーが発生し、支払いに失敗しました。</string>
     <string name="outgoing_failuremessage_restarted">支払いの処理中にウォレットが再起動されました。</string>
+    <string name="outgoing_failuremessage_invoice_toolarge">このインボイスは大きすぎるため処理できません。</string>
 
     <!-- spliceout: low feerate disclaimer -->
 

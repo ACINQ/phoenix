@@ -458,6 +458,7 @@
     <string name="outgoing_failuremessage_noroutefound">수신자에게 연결할 수 없거나, 수신 유동성이 충분하지 않습니다.</string>
     <string name="outgoing_failuremessage_unknown">알 수 없는 오류가 발생하여 결제에 실패했습니다.</string>
     <string name="outgoing_failuremessage_restarted">결제가 처리되는 중에 지갑이 다시 시작되었습니다.</string>
+    <string name="outgoing_failuremessage_invoice_toolarge">이 인보이스는 너무 커서 처리할 수 없습니다.</string>
 
     <!-- spliceout: low feerate disclaimer -->
 

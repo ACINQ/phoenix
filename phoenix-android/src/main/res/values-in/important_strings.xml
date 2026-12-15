@@ -458,6 +458,7 @@
     <string name="outgoing_failuremessage_noroutefound">Penerima tidak dapat dihubungi, atau tidak memiliki likuiditas masuk yang cukup.</string>
     <string name="outgoing_failuremessage_unknown">Terjadi kesalahan yang tidak diketahui dan pembayaran gagal.</string>
     <string name="outgoing_failuremessage_restarted">Dompet digital diaktifkan ulang saat pembayaran sedang diproses.</string>
+    <string name="outgoing_failuremessage_invoice_toolarge">Faktur ini terlalu besar dan tidak dapat diproses.</string>
 
     <!-- spliceout: low feerate disclaimer -->
 

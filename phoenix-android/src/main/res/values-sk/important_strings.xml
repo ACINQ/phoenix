@@ -453,6 +453,7 @@
     <string name="outgoing_failuremessage_no_available_channels">Platbu nebolo možné odoslať prostredníctvom existujúcich kanálov.</string>
     <string name="outgoing_failuremessage_unknown">Nastala neznáma chyba a platba zlyhala.</string>
     <string name="outgoing_failuremessage_restarted">Peňaženka bola reštartovaná počas spracovania platby.</string>
+    <string name="outgoing_failuremessage_invoice_toolarge">Táto faktúra je príliš veľká a nedá sa spracovať.</string>
 
     <string name="outgoing_failuremessage_alreadypaid">Táto platba už bola uhradená.</string>
     <string name="outgoing_failuremessage_noroutefound">Príjemca nie je dosiahnuteľný alebo nemá dostatočnú prichádzajúcu likviditu.</string>

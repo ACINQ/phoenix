@@ -458,6 +458,7 @@
     <string name="outgoing_failuremessage_noroutefound">Odbiorca jest nieosiągalny lub nie ma wystarczającej płynności przychodzącej.</string>
     <string name="outgoing_failuremessage_unknown">Wystąpił nieznany błąd i płatność nie powiodła się.</string>
     <string name="outgoing_failuremessage_restarted">Portfel został ponownie uruchomiony podczas przetwarzania płatności.</string>
+    <string name="outgoing_failuremessage_invoice_toolarge">Ta faktura jest zbyt duża i nie może zostać przetworzona.</string>
 
     <!-- spliceout: low feerate disclaimer -->
 

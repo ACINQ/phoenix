@@ -441,6 +441,7 @@
     <string name="outgoing_failuremessage_no_available_channels">El pago no se ha podido enviar a través de sus canales existentes.</string>
     <string name="outgoing_failuremessage_unknown">Se ha producido un error desconocido y el pago ha fallado.</string>
     <string name="outgoing_failuremessage_restarted">La cartera se ha reiniciado mientras se procesaba el pago.</string>
+    <string name="outgoing_failuremessage_invoice_toolarge">Esta factura es demasiado grande y no se puede procesar.</string>
 
     <string name="outgoing_failuremessage_alreadypaid">Esta factura ya ha sido pagada.</string>
     <string name="outgoing_failuremessage_noroutefound">El destinatario no está localizable o no tiene suficiente liquidez entrante.</string>

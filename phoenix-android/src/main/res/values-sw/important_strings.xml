@@ -458,6 +458,7 @@
     <string name="outgoing_failuremessage_noroutefound">Mpokeaji hapatikani, au hana ukwasi wa kutosha wa kuingia.</string>
     <string name="outgoing_failuremessage_unknown">Hitilafu isiyojulikana imetokea na malipo yameshindwa.</string>
     <string name="outgoing_failuremessage_restarted">Pochi ilianzishwa upya wakati malipo yalikuwa yanachakata.</string>
+    <string name="outgoing_failuremessage_invoice_toolarge">Ankra hii ni kubwa mno na haiwezi kuchakatwa.</string>
 
     <!-- spliceout: low feerate disclaimer -->
 

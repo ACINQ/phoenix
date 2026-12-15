@@ -458,6 +458,7 @@
     <string name="outgoing_failuremessage_noroutefound">Příjemce není dosažitelný nebo nemá dostatečnou příchozí likviditu.</string>
     <string name="outgoing_failuremessage_unknown">Došlo k neznámé chybě a platba se nezdařila.</string>
     <string name="outgoing_failuremessage_restarted">Peněženka byla restartována během zpracování platby.</string>
+    <string name="outgoing_failuremessage_invoice_toolarge">Tato faktura je příliš velká a nelze ji zpracovat.</string>
 
     <!-- low feerate disclaimer -->
 

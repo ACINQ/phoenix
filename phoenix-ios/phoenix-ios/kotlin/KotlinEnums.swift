@@ -51,6 +51,10 @@ extension Lightning_kmpFinalFailure {
 			return String(localized:
 				"The wallet was restarted while the payment was processing.")
 		}
+		if let _ = self.asInvoiceTooLarge() {
+			return String(localized:
+				"This invoice is too large and cannot be processed.")
+		}
 		
 		return String(localized:
 			"An unknown error occurred and payment has failed.")

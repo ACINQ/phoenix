@@ -51200,6 +51200,52 @@
         }
       }
     },
+    "This invoice is too large and cannot be processed." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذه الفاتورة كبيرة جدًا ولا يمكن معالجتها."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tato faktura je příliš velká a nelze ji zpracovat."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Rechnung ist zu groß und kann nicht verarbeitet werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta factura es demasiado grande y no se puede procesar."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta factura es demasiado grande y no se puede procesar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette requête de paiement est trop volumineuse et ne peut pas être traitée."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 인보이스는 너무 커서 처리할 수 없습니다."
+          }
+        }
+      }
+    },
     "This invoice uses unsupported features. Make sure you're on the latest Phoenix version." : {
       "localizations" : {
         "ar" : {

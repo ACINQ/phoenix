@@ -460,6 +460,7 @@
     <string name="outgoing_failuremessage_no_available_channels">Không thể gửi khoản thanh toán qua các kênh hiện có của bạn.</string>
     <string name="outgoing_failuremessage_unknown">Đã xảy ra lỗi không xác định và thanh toán không thành công.</string>
     <string name="outgoing_failuremessage_restarted">Ví đã được khởi động lại trong khi thanh toán đang được xử lý.</string>
+    <string name="outgoing_failuremessage_invoice_toolarge">Hóa đơn này quá lớn và không thể xử lý được.</string>
 
     <string name="outgoing_failuremessage_alreadypaid">Hóa đơn này đã được thanh toán.</string>
     <string name="outgoing_failuremessage_noroutefound">Không thể liên lạc được với người nhận hoặc người nhận không có đủ thanh khoản đầu vào.</string>

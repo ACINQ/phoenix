@@ -458,6 +458,7 @@
     <string name="outgoing_failuremessage_noroutefound">Il destinatario non è raggiungibile, o non ha liquidità in entrata sufficiente.</string>
     <string name="outgoing_failuremessage_unknown">Si è verificato un errore sconosciuto e il pagamento è fallito.</string>
     <string name="outgoing_failuremessage_restarted">Il wallet è stato riavviato durante l\'elaborazione del pagamento.</string>
+    <string name="outgoing_failuremessage_invoice_toolarge">Questa fattura è troppo grande e non può essere elaborata.</string>
 
     <!-- spliceout: low feerate disclaimer -->
 

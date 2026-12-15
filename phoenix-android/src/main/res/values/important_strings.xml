@@ -462,7 +462,7 @@
     <string name="outgoing_failuremessage_noroutefound">Recipient is not reachable, or does not have enough inbound liquidity.</string>
     <string name="outgoing_failuremessage_unknown">An unknown error occurred and payment has failed.</string>
     <string name="outgoing_failuremessage_restarted">The wallet was restarted while the payment was processing.</string>
-    <string name="outgoing_failuremessage_invoice_too_large">The invoice is too large to be paid.</string>
+    <string name="outgoing_failuremessage_invoice_toolarge">This invoice is too large and cannot be processed.</string>
 
     <!-- spliceout: low feerate disclaimer -->
 

@@ -453,6 +453,7 @@
     <string name="outgoing_failuremessage_no_available_channels">Le paiement n\'a pas pu être envoyé via les canaux disponibles.</string>
     <string name="outgoing_failuremessage_unknown">Une erreur inconnue s\'est produite et le paiement a échoué.</string>
     <string name="outgoing_failuremessage_restarted">Le portefeuille a été redémarré pendant le traitement du paiement.</string>
+    <string name="outgoing_failuremessage_invoice_toolarge">Cette requête de paiement est trop volumineuse et ne peut pas être traitée.</string>
 
     <string name="outgoing_failuremessage_alreadypaid">Ce paiement a déjà été réglé.</string>
     <string name="outgoing_failuremessage_noroutefound">Le destinataire de ce paiement n\'est pas joignable, ou bien ne dispose pas de suffisamment de liquidité entrante.</string>

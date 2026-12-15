@@ -458,6 +458,7 @@
     <string name="outgoing_failuremessage_noroutefound">Отримувач недосяжний або не має достатньо вхідної ліквідності.</string>
     <string name="outgoing_failuremessage_unknown">Сталася невідома помилка, і платіж не вдався.</string>
     <string name="outgoing_failuremessage_restarted">Гаманець було перезапущено під час обробки платежу.</string>
+    <string name="outgoing_failuremessage_invoice_toolarge">Цей рахунок завеликий, і його неможливо обробити.</string>
 
     <!-- spliceout: low feerate disclaimer -->
 
