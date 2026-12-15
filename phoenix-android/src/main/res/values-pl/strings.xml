@@ -170,6 +170,7 @@
     <string name="send_offer_fetching">Pobieranie szczegółów płatności…</string>
     <string name="send_offer_failure_title">Płatność nie powiodła się</string>
     <string name="send_offer_failure_timeout">Nie udało się pobrać szczegółów płatności w rozsądnym czasie.\n\nOdbiorca może być offline lub nieosiągalny.</string>
+    <string name="send_offer_failure_invalid_response">Nie udało się pobrać szczegółów płatności.\n\nOdbiorca zwrócił nieprawidłową odpowiedź.</string>
 
     <string name="send_paymentmode_onchain">Zapłać on-chain</string>
     <string name="send_paymentmode_onchain_desc">Transakcje on-chain są zwykle wolniejsze i odpowiednie dla płatności na duże kwoty.</string>

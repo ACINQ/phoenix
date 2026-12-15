@@ -170,6 +170,7 @@
     <string name="send_offer_fetching">Отримання деталей платежу…</string>
     <string name="send_offer_failure_title">Платіж не вдався</string>
     <string name="send_offer_failure_timeout">Не вдалося отримати деталі платежу за розумний час.\n\nМожливо, отримувач офлайн або недосяжний.</string>
+    <string name="send_offer_failure_invalid_response">Не вдалося отримати деталі платежу.\n\nОтримувач повернув недійсну відповідь.</string>
 
     <string name="send_paymentmode_onchain">Заплатити on-chain</string>
     <string name="send_paymentmode_onchain_desc">Транзакції on-chain зазвичай повільніші та підходять для платежів на великі суми.</string>

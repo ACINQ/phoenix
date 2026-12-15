@@ -170,6 +170,7 @@
     <string name="send_offer_fetching">支払いの詳細を取得中…</string>
     <string name="send_offer_failure_title">支払いに失敗しました</string>
     <string name="send_offer_failure_timeout">妥当な時間内に支払いの詳細を取得できませんでした。\n\n受取人がオフラインか、到達できない可能性があります。</string>
+    <string name="send_offer_failure_invalid_response">支払いの詳細を取得できませんでした。\n\n受取人から無効な応答が返されました。</string>
 
     <string name="send_paymentmode_onchain">オンチェーンで支払う</string>
     <string name="send_paymentmode_onchain_desc">オンチェーントランザクションは一般的に低速で、高額の支払いに適しています。</string>

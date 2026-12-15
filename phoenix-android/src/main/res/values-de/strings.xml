@@ -770,4 +770,5 @@
     <string name="pincode_error_confirm_do_not_match">PIN stimmt nicht überein!</string>
     <string name="pincode_error_write">Fehler beim Speichern der PIN</string>
 
+    <string name="send_offer_failure_invalid_response">Die Zahlungsdetails konnten nicht abgerufen werden.\n\nDer Empfänger hat eine ungültige Antwort zurückgegeben.</string>
 </resources>

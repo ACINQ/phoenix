@@ -183,6 +183,7 @@
     <string name="send_offer_fetching">결제 정보를 가져오는 중…</string>
     <string name="send_offer_failure_title">결제에 실패했습니다</string>
     <string name="send_offer_failure_timeout">일정 시간 내에 결제 정보를 가져오지 못했습니다.\n\n받는 사람이 오프라인이거나 연결할 수 없는 상태일 수 있습니다.</string>
+    <string name="send_offer_failure_invalid_response">결제 정보를 가져오지 못했습니다.\n\n받는 사람이 잘못된 응답을 보냈습니다.</string>
 
     <string name="send_paymentmode_onchain">온체인으로 결제</string>
     <string name="send_paymentmode_onchain_desc">온체인 거래는 일반적으로 더 느리며, 큰 금액의 결제에 적합합니다.</string>

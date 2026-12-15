@@ -182,6 +182,7 @@
     <string name="send_offer_fetching">Mengambil detail pembayaran…</string>
     <string name="send_offer_failure_title">Pembayaran gagal</string>
     <string name="send_offer_failure_timeout">Rincian pembayaran tidak dapat diambil dalam waktu yang wajar.\n\nPenerima mungkin sedang offline atau tidak dapat dihubungi.</string>
+    <string name="send_offer_failure_invalid_response">Rincian pembayaran tidak dapat diambil.\n\nPenerima mengirimkan respons yang tidak valid.</string>
 
     <string name="send_paymentmode_onchain">Bayar on-chain</string>
     <string name="send_paymentmode_onchain_desc">Transaksi on-chain biasanya lebih lambat dan paling cocok untuk pembayaran dalam jumlah besar.</string>

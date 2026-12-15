@@ -152,6 +152,7 @@
     <string name="send_offer_fetching">Inapata maelezo ya malipo…</string>
     <string name="send_offer_failure_title">Malipo yamekosa</string>
     <string name="send_offer_failure_timeout">Haiwezi kupata maelezo ya malipo ndani ya muda unaokubalika.\n\nMpokeaji anaweza kuwa mbali au hauwezi kupatikana.</string>
+    <string name="send_offer_failure_invalid_response">Haiwezi kupata maelezo ya malipo.\n\nMpokeaji amerudisha jibu batili.</string>
 
     <string name="send_paymentmode_onchain">Lipa kwa on-chain</string>
     <string name="send_paymentmode_onchain_desc">Muamala wa on-chain kawaida huwa polepole na unafaa zaidi kwa malipo makubwa.</string>
