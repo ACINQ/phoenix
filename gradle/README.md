@@ -6,32 +6,35 @@ Signatures are not checked, only checksums. A new or updated dependency is there
 
 See https://docs.gradle.org/current/userguide/dependency_verification.html
 
-## Commands
+## Process
 
-Run these from the repository root, on macOS so that the iOS targets are resolved too.
-
-Generate the file from scratch:
-
-```
-rm -f gradle/verification-metadata.xml
-./gradlew --write-verification-metadata sha256 build
-```
-
-After adding or updating a dependency, add its checksums, then review the diff:
+Run this command from the repository root, on macOS so that the iOS targets are resolved too.
 
 ```
 ./gradlew --write-verification-metadata sha256 build
 ```
 
-Gradle never removes old entries. To prune the checksums of dependencies that are no longer used, generate the file from scratch.
+After adding or updating a dependency, this command will add the relevant hashes to the file. Review the diff.
 
-Build without failing on verification errors (they are logged as warnings instead):
+Old entries are not removed. To prune them, generate the file from scratch.
+
+Gradle only writes the checksums of files it downloads, not of files already in `~/.gradle`. With a warm cache, entries can be missing. Refresh the dependencies when writing the checksums:
+
+```
+./gradlew --refresh-dependencies --write-verification-metadata sha256 build
+```
+
+`aapt2` has one jar per platform and only the current one is written: the file needs the `osx`, `linux` (Docker on x86_64) and `linux_arm64` (Docker on arm64) jars.
+
+### Skip build failure
 
 ```
 ./gradlew --dependency-verification=lenient build
 ```
 
-Disable verification entirely:
+Failure will be logged as warning instead.
+
+### Disable verification entirely
 
 ```
 ./gradlew --dependency-verification=off build
