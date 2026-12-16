@@ -21,7 +21,7 @@ android {
         applicationId = "fr.acinq.phoenix.mainnet"
         minSdk = 26
         versionCode = 121
-        versionName = gitCommitHash()
+        versionName = "2.9.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
