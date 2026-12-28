@@ -77,7 +77,7 @@ fun SplashLightningOutgoing(
     }
 
     SplashDescription(
-        description = payment.smartDescription(),
+        description = metadata.lnurl?.description ?: payment.smartDescription(),
         userDescription = metadata.userDescription,
         paymentId = payment.id,
         onMetadataDescriptionUpdate = onMetadataDescriptionUpdate
